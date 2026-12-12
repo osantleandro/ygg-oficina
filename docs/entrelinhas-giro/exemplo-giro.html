@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fontes/fontes.css"><style>
+:root{--osso:#F0E6DD;--brasa:#F55D18;--preto:#08080A}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--preto);font-family:'Inter Display','Inter',sans-serif;color:var(--osso)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+.ph{position:absolute;left:0;right:0;top:0;height:1200px;overflow:hidden}
+.ph img{position:absolute;left:50%;top:0;height:100%;width:100%;object-fit:cover;transform-origin:50% 30%}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.45) 0%,rgba(8,8,10,0) 16%,rgba(8,8,10,0) 52%,rgba(8,8,10,.88) 86%,var(--preto) 100%)}
+.top{position:absolute;top:70px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.marca{display:flex;align-items:center;gap:18px;font-weight:900;font-style:italic;font-size:34px}
+.marca img{width:84px;height:84px;border-radius:18px}
+.cont{background:rgba(8,8,10,.6);padding:8px 14px;font-family:'JetBrains Mono';font-weight:800;font-size:30px}
+.cont b{color:var(--brasa)}
+.tag{position:absolute;left:50px;top:965px;z-index:4;white-space:nowrap;background:var(--brasa);color:var(--preto);font-weight:900;font-style:italic;line-height:1;padding:16px 34px 20px;transform:skewX(-10deg);letter-spacing:-.02em;text-transform:uppercase;box-shadow:14px 14px 0 rgba(0,0,0,.55)}
+.man{position:absolute;left:60px;right:60px;top:1150px;z-index:4;font-weight:900;font-style:italic;font-size:92px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
+.man span{display:inline-block;margin-right:.22em}
+.man .k{color:var(--brasa)}
+.num{position:absolute;right:60px;top:690px;z-index:4;text-align:right;font-weight:900;font-style:italic;transform-origin:100% 50%}
+.num .v{font-size:150px;line-height:.9;letter-spacing:-.04em;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.num .l{font-family:'JetBrains Mono';font-size:28px;font-weight:800;letter-spacing:.1em;color:var(--brasa);background:rgba(8,8,10,.6);display:inline-block;padding:4px 10px;margin-bottom:8px}
+.leg{position:absolute;left:60px;right:60px;bottom:240px;z-index:5;font-weight:800;font-size:58px;line-height:1.18;color:rgba(240,230,221,.42);text-align:center}
+.leg .d{color:var(--osso)}
+.leg .a{color:var(--preto);background:var(--osso);padding:0 10px;border-radius:6px}
+.fonte{position:absolute;right:60px;top:170px;z-index:5;font-family:'JetBrains Mono';font-weight:800;font-size:26px;letter-spacing:.08em;background:rgba(8,8,10,.7);padding:6px 12px;color:rgba(240,230,221,.85)}
+.fonte b{color:var(--brasa)}
+.barra{position:absolute;left:60px;right:60px;bottom:150px;height:10px;background:rgba(240,230,221,.15);z-index:5}
+.barra div{height:100%;background:var(--brasa)}
+.wipe{position:absolute;top:-300px;bottom:-300px;width:900px;background:var(--brasa);transform:skewX(-14deg);z-index:9}
+.wipe2{position:absolute;top:-300px;bottom:-300px;width:120px;background:var(--osso);transform:skewX(-14deg);z-index:9}
+.flash{position:absolute;inset:0;background:#fff;z-index:8;pointer-events:none}
+.stripe{position:absolute;left:-200px;width:1500px;height:56px;transform:rotate(-10deg);background:var(--brasa)}
+.stripe.b{background:var(--osso);height:18px}
+.big{position:absolute;left:60px;right:60px;font-weight:900;font-style:italic;line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
+.big em{color:var(--brasa)}
+.data{position:absolute;left:66px;font-family:'JetBrains Mono';font-weight:800;font-size:40px;letter-spacing:.14em}
+.grain{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);z-index:7;pointer-events:none}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(0,0,0,.55);z-index:6;pointer-events:none}
+</style></head><body><div id="st"></div>
+<script>
+const SEG=[
+ {tipo:'ab',txt:'Giro Esportivo, terça, oito de dezembro.'},
+ {img:'tite.png',tag:'Botafogo',ts:128,man:['Tite','está','*fora*','depois','da','queda'],txt:'O Botafogo anunciou a saída de Tite, depois do rebaixamento para a Série B. Matheus Bachi e Fábio Mahseredjian também deixam o clube.',pos:'50% 15%'},
+ {img:'bezos.png',tag:'Premier League',ts:100,man:['Bezos','*quase*','dono','do','Liverpool'],num:['US$ 2,6 BI','POR 38% DO CLUBE'],txt:'Jeff Bezos no Liverpool? Quase. O consórcio 1892 Holdings, de Bezos e do brasileiro Eduardo Saverin, tem aval para comprar 38% do clube. São cerca de dois bilhões e seiscentos milhões de dólares, e a FSG mantém o controle.',pos:'60% 20%'},
+ {img:'yuri.png',tag:'Corinthians',ts:118,man:['Salário','*atrasado*','e','Yuri','pede','rescisão'],num:['R$ 392 MI','DÉFICIT ATÉ OUTUBRO'],txt:'No Corinthians, o salário atrasou de novo e já são dois meses sem pagar o elenco. Yuri Alberto pediu rescisão do contrato, que ia até julho de 2030. E o balancete mostra déficit de trezentos e noventa e dois milhões de reais até outubro.',pos:'45% 10%'},
+ {img:'ancelotti.png',tag:'Seleção',ts:128,man:['CBF','*desmonta*','o','comando.','Ancelotti','fica'],txt:'A CBF vai desfazer o comando da Seleção masculina. Rodrigo Caetano, Juan, Cícero Souza e Sérgio Dimas não devem ter os contratos renovados. Carlo Ancelotti fica.',pos:'50% 10%'},
+ {img:'vasco.png',tag:'Vasco',ts:128,man:['Justiça','*libera*','empréstimo','ao','Vasco'],num:['R$ 55 MI','ATÉ O FIM DO ANO'],txt:'No Vasco, a Justiça do Rio autorizou um empréstimo de até cinquenta e cinco milhões de reais, para cumprir as obrigações do futebol até o fim do ano.',pos:'50% 85%'},
+ {img:'pedrinho.png',tag:'Mercado',ts:128,man:['Napoli','*volta*','ao','Zenit','por','Pedrinho'],num:['€ 45 MI','OFERTA JÁ RECUSADA'],txt:'E o Napoli voltou a conversar com o Zenit por Pedrinho, ex-Corinthians. Uma oferta de quarenta e cinco milhões de euros já foi recusada, e o contrato do atacante vai até junho de 2030.',pos:'50% 10%'},
+ {tipo:'fim',txt:'Esse foi o Giro Esportivo. Amanhã tem mais.'}];
+const TOTAL=80.36, NOT=6;
+const TEMPOS=[{"t0": 0.0, "dur": 3.12, "words": [["Giro", 0.0, 0.32], ["Esportivo,", 0.4, 1.2], ["terça,", 1.28, 1.84], ["oito", 1.92, 2.16], ["de", 2.24, 2.32], ["dezembro.", 2.44, 2.96]], "fonte": null}, {"t0": 3.12, "dur": 8.68, "words": [["O", 3.28, 3.36], ["Botafogo", 3.44, 3.92], ["anunciou", 4.0, 4.4], ["a", 4.44, 4.48], ["saída", 4.56, 4.88], ["de", 4.96, 5.04], ["Tite,", 5.12, 5.6], ["depois", 5.68, 5.92], ["do", 5.96, 6.0], ["rebaixamento", 6.08, 6.72], ["para", 6.8, 6.88], ["a", 6.907, 6.933], ["Série", 6.96, 7.2], ["B.", 7.28, 7.64], ["Matheus", 7.84, 8.24], ["Bachi", 8.32, 8.72], ["e", 8.8, 8.88], ["Fábio", 8.96, 9.2], ["Mahseredjian", 9.28, 10.0], ["também", 10.08, 10.48], ["deixam", 10.56, 10.96], ["o", 10.987, 11.013], ["clube.", 11.04, 11.68]], "fonte": "Lance!"}, {"t0": 11.8, "dur": 17.88, "words": [["Jeff", 11.92, 12.24], ["Bezos", 12.4, 12.8], ["no", 12.88, 12.96], ["Liverpool?", 13.04, 13.8], ["Quase.", 14.0, 14.64], ["O", 14.8, 14.84], ["consórcio", 14.88, 15.52], ["1892", 15.6, 16.4], ["Holdings,", 16.427, 17.627], ["de", 17.653, 17.68], ["Bezos", 17.76, 18.24], ["e", 18.32, 18.36], ["do", 18.4, 18.44], ["brasileiro", 18.48, 18.96], ["Eduardo", 19.0, 19.44], ["Saverin,", 19.52, 20.16], ["tem", 20.24, 20.4], ["aval", 20.6, 20.8], ["para", 20.88, 20.96], ["comprar", 21.04, 21.44], ["38%", 21.6, 21.84], ["do", 21.92, 22.8], ["clube.", 22.88, 23.36], ["São", 23.52, 23.68], ["cerca", 23.76, 23.92], ["de", 24.0, 24.08], ["dois", 24.24, 24.48], ["bilhões", 24.64, 25.12], ["e", 25.2, 25.24], ["seiscentos", 25.28, 25.84], ["milhões", 26.0, 26.4], ["de", 26.48, 26.56], ["dólares,", 26.64, 27.36], ["e", 27.4, 27.44], ["a", 27.52, 27.6], ["FSG", 27.68, 28.32], ["mantém", 28.48, 28.88], ["o", 28.92, 28.96], ["controle.", 29.08, 29.52]], "fonte": "ITV News"}, {"t0": 29.68, "dur": 15.6, "words": [["No", 29.84, 29.92], ["Corinthians,", 30.0, 30.68], ["o", 30.72, 30.76], ["salário", 30.8, 31.2], ["atrasou", 31.28, 31.68], ["de", 31.76, 31.84], ["novo", 31.92, 32.32], ["e", 32.36, 32.4], ["já", 32.48, 32.6], ["são", 32.64, 32.88], ["dois", 32.96, 33.28], ["meses", 33.36, 33.68], ["sem", 33.76, 33.84], ["pagar", 33.92, 34.16], ["o", 34.2, 34.24], ["elenco.", 34.32, 34.88], ["Yuri", 35.04, 35.28], ["Alberto", 35.48, 35.76], ["pediu", 35.84, 36.0], ["rescisão", 36.08, 36.56], ["do", 36.64, 36.72], ["contrato,", 36.88, 37.32], ["que", 37.36, 37.44], ["ia", 37.52, 37.6], ["até", 37.68, 37.84], ["julho", 38.0, 38.24], ["de", 38.32, 38.4], ["2030.", 38.44, 39.44], ["E", 39.6, 39.64], ["o", 39.68, 39.733], ["balancete", 39.787, 40.32], ["mostra", 40.4, 40.72], ["déficit", 40.8, 41.28], ["de", 41.36, 41.44], ["trezentos", 41.52, 42.16], ["e", 42.187, 42.213], ["noventa", 42.24, 42.56], ["e", 42.64, 42.72], ["dois", 42.76, 42.88], ["milhões", 43.12, 43.52], ["de", 43.6, 43.68], ["reais", 43.76, 44.08], ["até", 44.16, 44.44], ["outubro.", 44.48, 45.2]], "fonte": "Lance!"}, {"t0": 45.28, "dur": 11.12, "words": [["A", 45.36, 45.44], ["CBF", 45.52, 46.0], ["vai", 46.08, 46.24], ["desfazer", 46.32, 46.88], ["o", 46.96, 47.04], ["comando", 47.12, 47.44], ["da", 47.48, 47.52], ["Seleção", 47.6, 47.92], ["masculina.", 48.0, 48.72], ["Rodrigo", 48.88, 49.2], ["Caetano,", 49.28, 49.84], ["Juan,", 49.92, 50.4], ["Cícero", 50.48, 50.88], ["Souza", 50.96, 51.28], ["e", 51.32, 51.36], ["Sérgio", 51.44, 51.84], ["Dimas", 51.96, 52.24], ["não", 52.48, 52.72], ["devem", 52.8, 53.12], ["ter", 53.2, 53.28], ["os", 53.32, 53.36], ["contratos", 53.44, 53.92], ["renovados.", 54.0, 54.72], ["Carlo", 54.88, 55.12], ["Ancelotti", 55.2, 55.68], ["fica.", 55.84, 56.32]], "fonte": "Flashscore"}, {"t0": 56.4, "dur": 8.5, "words": [["No", 56.48, 56.56], ["Vasco,", 56.64, 57.12], ["a", 57.16, 57.2], ["Justiça", 57.32, 57.68], ["do", 57.72, 57.76], ["Rio", 57.84, 58.0], ["autorizou", 58.16, 58.56], ["um", 58.6, 58.64], ["empréstimo", 58.72, 59.2], ["de", 59.28, 59.36], ["até", 59.44, 59.6], ["cinquenta", 59.68, 60.16], ["e", 60.24, 60.32], ["cinco", 60.36, 60.48], ["milhões", 60.64, 61.04], ["de", 61.12, 61.2], ["reais,", 61.28, 61.72], ["para", 61.84, 61.92], ["cumprir", 62.0, 62.32], ["as", 62.4, 62.48], ["obrigações", 62.56, 63.04], ["do", 63.12, 63.16], ["futebol", 63.2, 63.6], ["até", 63.72, 63.92], ["o", 63.973, 64.027], ["fim", 64.08, 64.16], ["do", 64.24, 64.32], ["ano.", 64.4, 64.88]], "fonte": "NETVASCO"}, {"t0": 64.9, "dur": 11.86, "words": [["E", 64.92, 64.96], ["o", 65.0, 65.04], ["Napoli", 65.08, 65.52], ["voltou", 65.68, 66.0], ["a", 66.04, 66.08], ["conversar", 66.16, 66.64], ["com", 66.72, 66.8], ["o", 66.84, 66.88], ["Zenit", 66.96, 67.36], ["por", 67.44, 67.52], ["Pedrinho,", 67.6, 68.24], ["ex-Corinthians.", 68.36, 69.36], ["Uma", 69.44, 69.52], ["oferta", 69.6, 69.92], ["de", 70.0, 70.08], ["quarenta", 70.16, 70.56], ["e", 70.64, 70.72], ["cinco", 70.76, 70.88], ["milhões", 71.04, 71.44], ["de", 71.52, 71.6], ["euros", 71.68, 72.0], ["já", 72.08, 72.24], ["foi", 72.32, 72.44], ["recusada,", 72.48, 73.28], ["e", 73.32, 73.36], ["o", 73.4, 73.44], ["contrato", 73.56, 73.92], ["do", 73.947, 73.973], ["atacante", 74.0, 74.48], ["vai", 74.56, 74.72], ["até", 74.8, 74.96], ["junho", 75.12, 75.36], ["de", 75.44, 75.52], ["2030.", 75.56, 76.72]], "fonte": "Trivela"}, {"t0": 76.76, "dur": 3.6, "words": [["Esse", 76.8, 77.04], ["foi", 77.08, 77.2], ["o", 77.24, 77.28], ["Giro", 77.44, 77.6], ["Esportivo.", 77.68, 78.48], ["Amanhã", 78.52, 78.88], ["tem", 78.96, 79.12], ["mais.", 79.2, 79.76]], "fonte": null}];
+SEG.forEach((s,i)=>{s.t0=TEMPOS[i].t0;s.dur=TEMPOS[i].dur;s.w=TEMPOS[i].words;s.fonte=TEMPOS[i].fonte;});
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const eo=x=>1-Math.pow(1-cl(x),3); const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function legenda(s,u){
+  const t=s.t0+u, W=s.w; let k=0; for(let j=0;j<W.length;j++){if(W[j][1]<=t+0.02)k=j;}
+  const ci=Math.floor(k/6), ch=W.slice(ci*6,ci*6+6), wi=k-ci*6;
+  return '<div class="leg">'+ch.map((x,j)=>`<span class="${j<wi?'d':j==wi?'a':''}">${x[0]}</span>`).join(' ')+'</div>';
+}
+function render(t){
+  let i=SEG.findIndex(s=>t>=s.t0&&t<s.t0+s.dur); if(i<0)i=SEG.length-1; const s=SEG[i]; const u=t-s.t0;
+  let h='';
+  const marca=n=>`<div class="top"><div class="marca"><img src="logo-entrelinhas.png">${n}</div>${s.tipo?'':`<div class="cont"><b>0${i}</b> / 0${NOT}</div>`}</div>`;
+  if(s.tipo==='ab'){
+    const a=eo(u/0.5), b=eo((u-0.25)/0.5);
+    h+=`<div class="stripe" style="top:250px;transform:rotate(-10deg) translateX(${(1-a)*-1500}px)"></div><div class="stripe b" style="top:330px;transform:rotate(-10deg) translateX(${(1-b)*1500}px)"></div>`;
+    h+=marca('ENTRELINHAS');
+    const g=back((u-0.3)/0.45), e=back((u-0.55)/0.45);
+    h+=`<div class="big" style="top:620px;font-size:180px"><div style="transform:translateX(${(1-g)*-700}px);opacity:${cl(g*3)}">Giro</div><div style="transform:translateX(${(1-e)*900}px);opacity:${cl(e*3)}"><em>Esportivo</em></div></div>`;
+    h+=`<div class="data" style="top:1020px;opacity:${eo((u-0.9)/0.4)}">TERÇA · 08 DEZ 2026</div>`;
+    h+=legenda(s,u);
+  } else if(s.tipo==='fim'){
+    const l=back(u/0.5);
+    h+=`<div class="stripe" style="top:230px;transform:rotate(-10deg) translateX(${(1-eo(u/0.5))*1500}px)"></div><div class="stripe b" style="top:310px;transform:rotate(-10deg) translateX(${(1-eo((u-0.2)/0.5))*-1500}px)"></div>`;
+    h+=marca('ENTRELINHAS');
+    h+=`<img src="logo-entrelinhas.png" style="position:absolute;left:50%;top:400px;width:440px;margin-left:-220px;mix-blend-mode:lighten;transform:scale(${0.6+0.4*l}) rotate(${(1-l)*-8}deg);opacity:${cl(l*2)}">`;
+    h+=`<div class="big" style="top:930px;font-size:140px;opacity:${eo((u-0.4)/0.4)};transform:translateY(${(1-eo((u-0.4)/0.4))*60}px)">Amanhã,<br><em>22h</em>,<br>tem mais.</div>`;
+    h+=`<div class="data" style="top:1390px;font-size:34px;color:rgba(240,230,221,.75);opacity:${eo((u-0.9)/0.4)}">@SC_ENTRELINHAS</div>`;
+    h+=legenda(s,u);
+  } else {
+    const z=1.14-0.14*cl(u/s.dur);
+    h+=`<div class="ph"><img src="${s.img}" style="object-position:${s.pos};transform:translateX(-50%) scale(${z})"></div>`;
+    h+=marca('GIRO');
+    if(s.num){const p=back((u-1.1)/0.45);h+=`<div class="num" style="transform:scale(${p});opacity:${cl(p*2)}"><div class="l">${s.num[1]}</div><div class="v">${s.num[0]}</div></div>`;}
+    const tg=back((u-0.25)/0.45);
+    h+=`<div class="tag" style="font-size:${s.ts}px;transform:skewX(-10deg) translateX(${(1-tg)*-900}px)"><span style="display:inline-block;transform:skewX(10deg)">${s.tag}</span></div>`;
+    h+='<div class="man">'+s.man.map((w,j)=>{const p=eo((u-0.55-j*0.09)/0.3);const k=w.startsWith('*');return `<span class="${k?'k':''}" style="opacity:${p};transform:translateY(${(1-p)*50}px)">${w.replace(/\*/g,'')}</span>`}).join('')+'</div>';
+    if(s.fonte)h+=`<div class="fonte" style="opacity:${eo((u-0.6)/0.4)}"><b>FONTE</b> · ${s.fonte.toUpperCase()}</div>`;
+    h+=legenda(s,u);
+    const f=1-cl(u/0.25); if(f>0)h+=`<div class="flash" style="opacity:${f*0.35}"></div>`;
+  }
+  h+=`<div class="barra"><div style="width:${cl(t/TOTAL)*100}%"></div></div>`;
+  // transição: faixa laranja varrendo na troca de bloco
+  const nx=SEG[i+1]; const toEnd=s.t0+s.dur-t;
+  const wipe=(p)=>{const x=-1400+p*3000;return `<div class="wipe" style="left:${x}px"></div><div class="wipe2" style="left:${x+950}px"></div>`};
+  if(nx&&toEnd<0.25) h+=wipe(0.5*(1-toEnd/0.25));
+  if(i>0&&u<0.25) h+=wipe(0.5+0.5*(u/0.25));
+  h+='<div class="vig"></div><div class="grain"></div>';
+  document.getElementById('st').innerHTML=h;
+}
+window.render=render; window.TOTAL=TOTAL; window.SEG=SEG;
+</script></body></html>

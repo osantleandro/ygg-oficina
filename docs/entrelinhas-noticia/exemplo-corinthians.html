@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fontes/fontes.css"><style>
+:root{--osso:#F0E6DD;--brasa:#F55D18;--preto:#08080A}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--preto);font-family:'Inter Display','Inter',sans-serif;color:var(--osso)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+.bg{position:absolute;inset:-60px;background:url(capa.jpg) center/cover;}
+.sh{position:absolute;inset:0}
+.mono{font-family:'JetBrains Mono';font-weight:800;letter-spacing:.08em}
+.fonte{position:absolute;right:56px;top:150px;z-index:9;font-family:'JetBrains Mono';font-weight:800;font-size:27px;letter-spacing:.08em;background:rgba(8,8,10,.78);padding:8px 14px;color:rgba(240,230,221,.9)}
+.fonte b{color:var(--brasa)}
+.tag{position:absolute;left:56px;z-index:6;white-space:nowrap;background:var(--brasa);color:var(--preto);font-weight:900;font-style:italic;line-height:1;padding:14px 30px 18px;transform:skewX(-10deg);letter-spacing:-.02em;text-transform:uppercase;box-shadow:12px 12px 0 rgba(0,0,0,.55)}
+.big{position:absolute;left:56px;right:56px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+.em{color:var(--brasa)}
+.leg{position:absolute;left:60px;right:60px;top:1500px;z-index:8;text-align:center;font-weight:900;font-size:76px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
+.leg span{display:inline-block;margin:0 10px;padding:2px 10px;color:var(--osso);text-shadow:0 6px 24px rgba(0,0,0,.9)}
+.leg span.on{background:var(--brasa);color:var(--preto);text-shadow:none;transform:skewX(-8deg) scale(1.08)}
+.bar{position:absolute;left:56px;height:120px;background:rgba(240,230,221,.18)}
+.bl{position:absolute;left:56px;font-family:'JetBrains Mono';font-weight:800;font-size:32px;letter-spacing:.1em}
+.card{position:absolute;left:56px;right:56px;height:260px;background:var(--osso);color:var(--preto);padding:30px 40px;box-shadow:16px 16px 0 var(--brasa)}
+.grain{position:absolute;inset:0;z-index:20;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);pointer-events:none}
+</style></head><body><div id="st"></div><script>
+const W=[["O", 0.0, 0.08], ["rombo", 0.16, 0.4], ["do", 0.48, 0.52], ["Corinthians", 0.56, 1.04], ["ficou", 1.12, 1.44], ["três", 1.52, 1.84], ["vezes", 1.92, 2.24], ["maior", 2.32, 2.56], ["que", 2.64, 2.667], ["o", 2.693, 2.72], ["previsto.", 2.84, 3.6], ["Os", 3.68, 3.76], ["números", 3.8, 4.16], ["estão", 4.24, 4.4], ["no", 4.44, 4.48], ["balancete", 4.56, 4.96], ["até", 5.04, 5.387], ["outubro.", 5.493, 6.16], ["Déficit", 6.24, 6.8], ["de", 6.88, 6.96], ["trezentos", 7.04, 7.6], ["e", 7.68, 7.72], ["noventa", 7.76, 8.08], ["e", 8.12, 8.16], ["dois", 8.2, 8.32], ["milhões", 8.56, 9.04], ["de", 9.12, 9.16], ["reais.", 9.2, 9.92], ["O", 9.96, 10.0], ["orçamento", 10.08, 10.48], ["previa", 10.56, 10.96], ["cento", 11.04, 11.307], ["e", 11.333, 11.36], ["dezoito.", 11.44, 12.24], ["Onde", 12.28, 12.4], ["a", 12.44, 12.48], ["conta", 12.56, 12.76], ["quebrou?", 12.8, 13.52], ["Primeiro,", 13.68, 14.08], ["na", 14.16, 14.24], ["venda", 14.32, 14.56], ["de", 14.64, 14.68], ["jogadores.", 14.72, 15.6], ["A", 15.64, 15.68], ["meta", 15.76, 16.08], ["era", 16.2, 16.32], ["cento", 16.44, 16.587], ["e", 16.613, 16.64], ["cinquenta", 16.72, 17.04], ["milhões.", 17.12, 17.76], ["Entraram", 17.88, 18.32], ["oito.", 18.4, 19.12], ["Depois,", 19.24, 19.84], ["na", 19.88, 19.92], ["folha.", 20.08, 20.64], ["O", 20.68, 20.72], ["clube", 20.8, 20.96], ["gastou", 21.04, 21.36], ["mais", 21.4, 21.52], ["de", 21.6, 21.84], ["cem", 21.92, 22.0], ["milhões", 22.08, 22.48], ["acima", 22.56, 22.96], ["do", 23.04, 23.12], ["que", 23.16, 23.2], ["tinha", 23.28, 23.36], ["orçado.", 23.44, 24.16], ["Pra", 24.187, 24.24], ["ter", 24.32, 24.4], ["ideia,", 24.56, 25.04], ["só", 25.12, 25.28], ["a", 25.32, 25.36], ["folha", 25.52, 25.76], ["consumiu", 25.84, 26.32], ["setenta", 26.48, 26.88], ["por", 26.96, 27.12], ["cento", 27.2, 27.44], ["de", 27.52, 27.76], ["tudo", 27.84, 28.0], ["que", 28.08, 28.16], ["o", 28.2, 28.24], ["clube", 28.28, 28.4], ["arrecadou", 28.48, 28.88], ["no", 28.92, 28.96], ["ano.", 29.04, 29.6], ["A", 29.64, 29.68], ["dívida", 29.76, 30.0], ["total", 30.08, 30.48], ["já", 30.52, 30.64], ["chega", 30.72, 30.88], ["a", 31.0, 31.12], ["dois", 31.2, 31.36], ["vírgula", 31.44, 31.76], ["oito", 31.84, 32.08], ["bilhões.", 32.32, 33.28], ["E", 33.32, 33.36], ["o", 33.4, 33.44], ["elenco", 33.52, 33.84], ["está", 33.92, 34.08], ["com", 34.2, 34.32], ["dois", 34.4, 34.64], ["meses", 34.72, 34.96], ["de", 35.04, 35.12], ["salário", 35.2, 35.44], ["atrasado,", 35.52, 36.16], ["e", 36.24, 36.32], ["quatro", 36.4, 36.72], ["de", 36.8, 36.88], ["direito", 37.0, 37.2], ["de", 37.28, 37.32], ["imagem.", 37.36, 38.08], ["Manda", 38.12, 38.32], ["pro", 38.4, 38.48], ["seu", 38.52, 38.64], ["amigo", 38.72, 38.88], ["corintiano", 38.96, 39.52], ["que", 39.6, 39.68], ["jura", 39.92, 40.24], ["que", 40.28, 40.32], ["o", 40.36, 40.4], ["clube", 40.48, 40.64], ["está", 40.72, 40.933], ["arrumado.", 40.987, 41.68]];
+const TOTAL=42.6;const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const eo=x=>1-Math.pow(1-cl(x),3);const ei=x=>Math.pow(cl(x),3);
+const back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const REP=[[5,5,'3'],[20,27,'R$ 392 MILHÕES.'],[31,33,'R$ 118 MI.'],[46,49,'R$ 150 MILHÕES.'],[51,51,'R$ 8 MI.'],[60,61,'R$ 100 MILHÕES'],[74,76,'70%'],[91,94,'R$ 2,8 BILHÕES.'],[100,100,'2'],[106,106,'4']];
+const TK=[];for(let i=0;i<W.length;){const r=REP.find(r=>r[0]==i);if(r){TK.push([r[2],W[r[0]][1],W[r[1]][2]]);i=r[1]+1}else{TK.push(W[i]);i++}}
+const CH=[];let cur=[];TK.forEach(k=>{cur.push(k);const big=k[0].startsWith('R$');if(cur.length>=4||/[.,?!]$/.test(k[0])||big&&cur.length>=2){CH.push(cur);cur=[]}});if(cur.length)CH.push(cur);
+function leg(t){let c=null;for(let i=0;i<CH.length;i++){const s=CH[i][0][1]-0.05,e=i+1<CH.length?CH[i+1][0][1]-0.05:TOTAL;if(t>=s&&t<e){c=CH[i];break}}if(!c)return'';
+ const a=eo((t-c[0][1]+0.05)/0.12);
+ return `<div class="leg" style="opacity:${a};transform:translateY(${(1-a)*30}px) scale(${0.92+0.08*a})">`+c.map(k=>`<span class="${t>=k[1]-0.03?'on':''}" style="${t>=k[1]-0.03&&t<k[2]+0.25?'':'background:transparent;color:var(--osso);transform:none'}">${k[0].replace(/[.,]$/,'')}</span>`).join(' ')+'</div>'}
+const FON='<div class="fonte"><b>FONTE</b> · ESTADÃO · 08/12</div>';
+const fmt=(v,d=0)=>v.toFixed(d).replace('.',',');
+function bgp(z,x,bl,dk){return `<div class="bg" style="transform:scale(${z}) translateX(${x}px);filter:blur(${bl}px) saturate(.7)"></div><div class="sh" style="background:rgba(8,8,10,${dk})"></div>`}
+const tagIn=(t,t0,txt)=>{const a=eo((t-t0)/0.3);return `<div class="tag" style="top:420px;font-size:46px;transform:skewX(-10deg) translateX(${(1-a)*-700}px)">${txt}</div>`};
+const CUTS=[3.6,9.9,12.2,13.6,19.1,24.1,29.5,33.2,37.9];
+function render(t){let h='';
+ if(t<3.6){ // CAPA
+  const z=1.0+t*0.02;h+=`<div class="sh" style="top:0;height:1180px;background:url(capa.jpg) -420px 40px/auto 1140px no-repeat;transform:scale(${z});transform-origin:50% 60%"></div><div class="sh" style="background:linear-gradient(180deg,rgba(8,8,10,.6) 0%,rgba(8,8,10,0) 14%,rgba(8,8,10,0) 40%,rgba(8,8,10,.85) 54%,rgba(8,8,10,1) 62%)"></div>`;
+  h+=`<img src="logo.png" style="position:absolute;left:56px;top:130px;width:150px;z-index:9;box-shadow:0 0 0 4px var(--brasa)">`;
+  h+=`<div class="tag" style="top:900px;font-size:52px">CORINTHIANS</div><div class="mono" style="position:absolute;right:56px;top:915px;font-size:20px;color:rgba(240,230,221,.6)">FOTO: ANDERSON BUENO PEREIRA · CC BY-SA 4.0</div>`;
+  const p=back((t-1.5)/0.28);const fl=t>1.5&&t<1.68?(1.68-t)/0.18:0;
+  h+=`<div class="big" style="top:1010px;font-size:150px">ROMBO <span class="em" style="display:inline-block;transform:scale(${t<1.5?1:1+0.5*(1-p)}) rotate(${t<1.5?0:(1-p)*-8}deg)">3X</span><br>MAIOR QUE<br>O PREVISTO</div>`;
+  if(fl>0)h+=`<div class="sh" style="background:#F55D18;opacity:${fl*0.35}"></div>`;
+ } else if(t<9.9){ // DÉFICIT
+  const u=t-3.6;h+=bgp(1.25,-40+u*8,14,.78)+tagIn(t,3.68,'BALANCETE ATÉ OUTUBRO');
+  const b=eo((t-6.24)/0.3);h+=`<div class="big" style="top:560px;font-size:96px;opacity:${b};transform:translateY(${(1-b)*40}px)">DÉFICIT DE</div>`;
+  const c=cl((t-7.04)/2.0);const v=Math.round(392*eo(c));const s=back((t-7.04)/0.3);
+  if(t>7.04)h+=`<div class="big em" style="top:690px;font-size:270px;transform:scale(${0.6+0.4*s});transform-origin:0 50%">${v}</div><div class="big" style="top:950px;font-size:110px;opacity:${eo((t-7.2)/0.3)}">MILHÕES</div>`;
+  if(t>9.2)h+=`<div class="bl" style="top:1120px;font-size:40px;opacity:${eo((t-9.2)/0.25)};color:rgba(240,230,221,.8)">R$ · DE JANEIRO A OUTUBRO</div>`;
+ } else if(t<12.2){ // PREVISTO x REAL
+  const u=t-9.9;h+=bgp(1.3,30-u*8,16,.82)+`<div class="tag" style="top:420px;font-size:46px">PREVISTO × REAL</div>`;
+  const a=eo((t-10.0)/0.5);
+  h+=`<div class="bl" style="top:600px;color:rgba(240,230,221,.75)">ORÇAMENTO PREVIA</div><div class="bar" style="top:650px;width:${a*968*118/392}px"></div><div class="big" style="top:800px;font-size:90px;opacity:${a}">R$ 118 MI</div>`;
+  h+=`<div class="bl" style="top:960px;color:var(--brasa)">DÉFICIT REAL</div><div class="bar" style="top:1010px;background:var(--brasa);width:${eo((t-10.1)/0.7)*968}px"></div><div class="big em" style="top:1160px;font-size:90px">R$ 392 MI</div>`;
+  if(t>11.4){const s=back((t-11.4)/0.3);h+=`<div style="position:absolute;right:56px;top:560px;width:300px;height:300px;border-radius:50%;background:var(--osso);color:var(--preto);display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:120px;letter-spacing:-.05em;transform:scale(${s}) rotate(${(1-s)*30-8}deg);z-index:7">3,3X</div>`}
+ } else if(t<13.6){ // PERGUNTA
+  h+=bgp(1.5,0,22,.9);const n=Math.floor(cl((t-12.25)/0.9)*24);const q='ONDE A CONTA QUEBROU?'.slice(0,n);
+  h+=`<div class="mono" style="position:absolute;left:56px;top:470px;font-size:34px;color:var(--brasa)">// INVESTIGANDO O BALANCETE</div>`;
+  h+=`<div class="big" style="top:560px;font-size:150px">${q.replace('QUEBROU?','<span class=em>QUEBROU?</span>')}<span style="opacity:${Math.floor(t*4)%2}">_</span></div>`;
+ } else if(t<19.1){ // VENDA
+  const u=t-13.6;h+=bgp(1.4,-60+u*6,18,.84)+tagIn(t,13.68,'1º · VENDA DE JOGADORES');
+  const p=eo((t-16.44)/0.5);h+=`<div class="bl" style="top:600px;color:rgba(240,230,221,.75);opacity:${eo((t-15.64)/0.3)}">A META ERA</div><div class="bar" style="top:650px;width:${p*968}px;background:rgba(240,230,221,.35)"></div><div class="big" style="top:800px;font-size:120px;opacity:${p}">R$ 150 MI</div>`;
+  if(t>17.88){const r=eo((t-17.88)/0.3);const s=back((t-18.4)/0.3);
+   h+=`<div class="bl" style="top:1000px;color:var(--brasa)">ENTRARAM</div><div class="bar" style="top:1050px;background:var(--brasa);width:${Math.max(968*8.4/150,968*(1-r))}px"></div>`;
+   if(t>18.4)h+=`<div class="big em" style="top:1190px;font-size:220px;transform:scale(${s});transform-origin:0 50%">R$ 8 MI</div>`}
+ } else if(t<24.1){ // FOLHA
+  const u=t-19.1;h+=bgp(1.2,40-u*10,14,.8)+tagIn(t,19.24,'2º · FOLHA SALARIAL');
+  const b=eo((t-20.68)/0.3);h+=`<div class="big" style="top:570px;font-size:120px;opacity:${b}">GASTOU ACIMA<br>DO ORÇADO</div>`;
+  if(t>21.92){const s=back((t-21.92)/0.3);h+=`<div class="big em" style="top:850px;font-size:230px;transform:scale(${s});transform-origin:0 50%">+R$ 101</div><div class="big" style="top:1080px;font-size:110px;opacity:${s}">MILHÕES</div>`}
+  if(t>22.6)h+=`<div class="bl" style="top:1240px;color:rgba(240,230,221,.8);opacity:${eo((t-22.6)/0.2)}">ORÇADO 354 MI → REAL 456 MI</div>`;
+ } else if(t<29.5){ // 70%
+  const u=t-24.1;h+=bgp(1.3,-20+u*6,18,.86)+tagIn(t,24.19,'FOLHA × RECEITA');
+  const a=eo((t-24.5)/0.5);h+=`<div class="bl" style="top:600px;color:rgba(240,230,221,.75);opacity:${a}">TUDO QUE ENTROU · JAN-OUT · R$ 648 MI</div><div class="bar" style="top:650px;height:160px;width:${a*968}px;background:rgba(240,230,221,.25)"></div>`;
+  const f=eo((t-25.52)/0.9);h+=`<div class="bar" style="top:650px;height:160px;width:${f*968*0.703}px;background:var(--brasa)"></div>`;
+  if(t>25.52)h+=`<div class="bl" style="top:830px;color:var(--brasa)">SÓ A FOLHA · R$ 456 MI</div>`;
+  if(t>26.48){const v=Math.round(70*eo((t-26.48)/0.8));const s=back((t-26.48)/0.3);h+=`<div class="big em" style="top:930px;font-size:330px;transform:scale(${0.6+0.4*s});transform-origin:0 50%">${v}%</div>`}
+  if(t>28.0)h+=`<div class="big" style="top:1260px;font-size:70px;opacity:${eo((t-28.0)/0.3)}">DA RECEITA</div>`;
+ } else if(t<33.2){ // DÍVIDA
+  const u=t-29.5;h+=bgp(1.1+u*0.03,0,10,.84)+tagIn(t,29.64,'DÍVIDA TOTAL');
+  if(t>31.2){const v=2.8*eo(cl((t-31.2)/1.2));const s=back((t-31.2)/0.3);h+=`<div class="big" style="top:600px;font-size:110px">R$</div><div class="big em" style="top:700px;font-size:400px;transform:scale(${0.7+0.3*s});transform-origin:0 50%">${fmt(v,1)}</div><div class="big" style="top:1060px;font-size:140px;opacity:${eo((t-32.3)/0.3)}">BILHÕES</div>`}
+  else h+=`<div class="big" style="top:640px;font-size:120px;opacity:${eo((t-30.3)/0.3)}">JÁ CHEGA A…</div>`;
+  if(t>32.3&&t<32.55){const sh=Math.sin(t*140)*10;h=`<div style="position:absolute;inset:0;transform:translate(${sh}px,${-sh}px)">${h}</div>`}
+ } else if(t<37.9){ // ATRASOS
+  const u=t-33.2;h+=bgp(1.35,-30+u*10,16,.82)+tagIn(t,33.32,'ELENCO SEM RECEBER');
+  const a=back((t-34.4)/0.35),b=back((t-36.4)/0.35);
+  h+=`<div class="card" style="top:580px;transform:translateX(${(1-a)*-1100}px) rotate(-2deg)"><div style="font-weight:900;font-style:italic;font-size:150px;line-height:.9;letter-spacing:-.05em">2 MESES</div><div class="mono" style="font-size:34px;margin-top:14px;color:#C2410C">DE SALÁRIO ATRASADO</div></div>`;
+  h+=`<div class="card" style="top:900px;transform:translateX(${(1-b)*1100}px) rotate(1.5deg);background:var(--brasa)"><div style="font-weight:900;font-style:italic;font-size:150px;line-height:.9;letter-spacing:-.05em">4 MESES</div><div class="mono" style="font-size:34px;margin-top:14px">DE DIREITO DE IMAGEM</div></div>`;
+ } else { // CTA
+  const u=t-37.9;h+=`<div class="bg" style="background-position:42% 50%;transform:scale(${1.15+u*0.02});filter:saturate(.6)"></div><div class="sh" style="background:rgba(8,8,10,.72)"></div>`;
+  const a=back(u/0.35);h+=`<div class="big" style="top:440px;font-size:150px;transform:scale(${0.6+0.4*a});transform-origin:0 50%;opacity:${cl(a*2)}">MANDA<br>PRO SEU<br>AMIGO</div>`;
+  const b=back((t-38.96)/0.3);h+=`<div class="tag" style="top:930px;font-size:96px;transform:skewX(-10deg) scale(${b})">CORINTIANO</div>`;
+  if(t>39.6){const c=eo((t-39.6)/0.3);h+=`<div class="big" style="top:1120px;font-size:58px;letter-spacing:-.02em;opacity:${c};color:rgba(240,230,221,.85)">QUE JURA QUE O CLUBE<br>ESTÁ <span class="em">"ARRUMADO"</span></div>`}
+  h+=`<img src="logo.png" style="position:absolute;left:56px;top:130px;width:150px;z-index:9;box-shadow:0 0 0 4px var(--brasa)"><div class="bl" style="top:300px;font-size:30px">@SC_ENTRELINHAS</div>`;
+ }
+ h+=FON;
+ for(const c of CUTS){const f=1-cl((t-c)/0.12);if(t>=c&&f>0)h+=`<div class="sh" style="z-index:15;background:var(--osso);opacity:${f*0.5}"></div>`}
+ h+=`<div style="position:absolute;left:0;top:0;height:10px;z-index:16;background:var(--brasa);width:${t/TOTAL*1080}px"></div>`;
+ h+=(t>39.6?'':leg(t))+'<div class="grain"></div>';document.getElementById('st').innerHTML=h;}
+window.render=render;window.TOTAL=TOTAL;
+</script></body></html>

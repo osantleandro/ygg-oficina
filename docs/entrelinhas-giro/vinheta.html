@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fontes/fontes.css"><style>
+*{margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#040407}
+canvas{position:absolute;left:0;top:0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><img id="lg" src="logo-entrelinhas-alpha.png" style="display:none"><script>
+// Vinheta do Entrelinhas v2 (5 s), aprovada pelo Leandro em 11/12/2026: rastros de luz, flash, logo, ENTRELINHAS e slogan.
+const TOTAL=5.0, W=1080, H=1920, BR='#F55D18', OS='#F0E6DD', PR='#040407';
+const cx=document.getElementById('c').getContext('2d');
+const logo=document.getElementById('lg');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), eo=x=>1-Math.pow(1-cl(x),3), ei=x=>Math.pow(cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// trajetórias: espirais que convergem pro centro (540,820)
+function P(k,u){ // u 0..1 ao longo da curva
+  const cxn=540, cyn=820;
+  if(k==0){const a=-1.2+u*7.2, r=(1-u)*620+20; return [cxn+Math.cos(a)*r*0.95, cyn+Math.sin(a)*r*1.35+ (1-u)*380];}
+  if(k==1){const a=2.2-u*6.6, r=(1-u)*560+20; return [cxn+Math.cos(a)*r, cyn+Math.sin(a)*r*1.25-(1-u)*300];}
+  const a=0.6+u*5.4, r=(1-u)*700+20; return [cxn+Math.cos(a)*r*0.8, cyn+Math.sin(a)*r*1.5];
+}
+function trail(k,head,len,col,w){ // desenha do rabo até a cabeça
+  const n=70, t0=Math.max(0,head-len); if(head<=0)return;
+  cx.save(); cx.globalCompositeOperation='lighter'; cx.lineCap='round';
+  for(let pass=0;pass<2;pass++){
+    for(let i=0;i<n;i++){const u1=t0+(head-t0)*i/n,u2=t0+(head-t0)*(i+1)/n,f=(i+1)/n;
+      const [x1,y1]=P(k,u1),[x2,y2]=P(k,u2);
+      cx.strokeStyle=pass?'#fff':col; cx.globalAlpha=pass?f*f*0.55:f*0.9;
+      cx.lineWidth=pass?w*0.28*f:w*(0.25+0.75*f);
+      cx.shadowColor=col; cx.shadowBlur=pass?10:40;
+      cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();}
+  }
+  const [hx,hy]=P(k,head); const g=cx.createRadialGradient(hx,hy,0,hx,hy,w*2.2);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,col);g.addColorStop(1,'rgba(0,0,0,0)');
+  cx.globalAlpha=1;cx.shadowBlur=0;cx.fillStyle=g;cx.beginPath();cx.arc(hx,hy,w*2.2,0,7);cx.fill();
+  cx.restore();
+}
+function campo(t,a){ // linhas de campo sutis no fundo, em perspectiva
+  if(a<=0)return; cx.save(); cx.globalAlpha=a*0.10; cx.strokeStyle=OS; cx.lineWidth=3;
+  const off=(t*60)%160;
+  for(let i=-2;i<16;i++){const y=1100+i*160+off-320; if(y<0||y>H)continue; const s=0.4+0.6*(y/H);
+    cx.beginPath();cx.moveTo(540-900*s,y);cx.lineTo(540+900*s,y);cx.stroke();}
+  cx.beginPath();cx.arc(540,1700,260,0,7);cx.stroke(); cx.restore();
+}
+function render(t){
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.fillStyle=PR;cx.fillRect(0,0,W,H);
+  // vinheta radial de luz
+  const lg=cx.createRadialGradient(540,820,0,540,820,900); const glow=eo((t-1.35)/0.4)*(1-ei((t-4.4)/0.5));
+  lg.addColorStop(0,`rgba(245,93,24,${0.28*glow})`);lg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=lg;cx.fillRect(0,0,W,H);
+  campo(t, eo((t-0.2)/0.6)*(1-ei((t-4.3)/0.5)));
+  // 3 rastros (0 → 1.5s convergem)
+  const fade=1-cl((t-1.45)/0.25);
+  if(fade>0){cx.save();cx.globalAlpha=fade;
+    trail(0,eio(t/1.45),0.42,BR,34);
+    trail(1,eio((t-0.12)/1.33),0.38,OS,22);
+    trail(2,eio((t-0.22)/1.23),0.32,BR,16);
+    cx.restore();}
+  // flash de impacto
+  const fl=1-cl((t-1.45)/0.35); if(t>=1.45&&fl>0){cx.fillStyle=`rgba(255,240,225,${fl*0.9})`;cx.fillRect(0,0,W,H);}
+  // onda de choque
+  const sw=cl((t-1.45)/0.6); if(sw>0&&sw<1){cx.save();cx.strokeStyle=BR;cx.globalAlpha=(1-sw)*0.9;cx.lineWidth=18*(1-sw)+2;cx.shadowColor=BR;cx.shadowBlur=30;
+    cx.beginPath();cx.arc(540,820,80+sw*900,0,7);cx.stroke();cx.restore();}
+  // logo
+  const l=back((t-1.45)/0.55), lo=1-ei((t-4.4)/0.45);
+  if(t>1.45&&logo.complete){const s=(0.35+0.65*l)*(1+0.04*(t-2))*(1+0.25*ei((t-4.4)/0.45)), sz=760*s;
+    const sh=t<1.8?Math.sin(t*140)*16*(1.8-t)/0.35:0;
+    cx.save();cx.globalAlpha=cl(l*2)*lo;cx.translate(540+sh,820+sh*0.5);cx.rotate((1-l)*-0.25);
+    cx.shadowColor=BR;cx.shadowBlur=60*glow;cx.drawImage(logo,-sz/2,-sz/2,sz,sz);cx.restore();
+    // brilho varrendo o logo
+    const sp=cl((t-2.3)/0.6); if(sp>0&&sp<1){cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=0.35*Math.sin(sp*Math.PI);
+      const x=200+sp*700; const gg=cx.createLinearGradient(x-120,0,x+120,0);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.5,'rgba(255,255,255,1)');gg.addColorStop(1,'rgba(255,255,255,0)');
+      cx.fillStyle=gg;cx.translate(540,820);cx.rotate(-0.2);cx.fillRect(-700,-330,1400,660);cx.restore();}
+  }
+  // ENTRELINHAS letra a letra
+  const word='ENTRELINHAS'; cx.save(); cx.font='italic 900 132px "Inter Display","Inter"'; cx.textBaseline='alphabetic';
+  let tw=0; const ws=[...word].map(c=>{const w=cx.measureText(c).width-6;tw+=w;return w;}); let x=540-tw/2;
+  [...word].forEach((c,i)=>{const p=back((t-1.95-i*0.035)/0.4); if(p>0){cx.globalAlpha=cl(p*2)*lo;
+    cx.fillStyle=i>=5?BR:OS; cx.save();cx.translate(x,1410+(1-p)*120);cx.transform(1,0,-0.12,1,0,0);cx.fillText(c,0,0);cx.restore();} x+=ws[i];});
+  cx.restore();
+  // linha brasa que corre
+  const ln=eo((t-2.25)/0.5); if(ln>0){cx.save();cx.globalAlpha=lo;cx.fillStyle=BR;cx.shadowColor=BR;cx.shadowBlur=20;const lw=tw*ln;cx.fillRect(540-lw/2,1450,lw,8);cx.restore();}
+  // slogan digitado em mono
+  const sl='O QUE O PLACAR NÃO CONTA.'; const nc=Math.floor(cl((t-2.6)/0.8)*sl.length);
+  if(nc>0){cx.save();cx.globalAlpha=lo;cx.font='700 46px "JetBrains Mono"';cx.fillStyle=OS;cx.textAlign='center';
+    const txt=sl.slice(0,nc)+((Math.floor(t*4)%2&&t<4.2)?'▍':' ');cx.fillText(txt,540,1540);cx.restore();}
+  // saída: rastro que varre a tela
+  const ex=cl((t-4.25)/0.6); if(ex>0){cx.save();cx.globalCompositeOperation='lighter';cx.shadowColor=BR;cx.shadowBlur=50;cx.strokeStyle=BR;cx.lineCap='round';
+    cx.lineWidth=60;cx.globalAlpha=Math.sin(ex*Math.PI);cx.beginPath();const y0=-200+ex*2400;cx.moveTo(-100,y0+300);cx.lineTo(1180,y0-300);cx.stroke();cx.restore();
+    const c=ei((t-4.55)/0.45);cx.fillStyle=`rgba(4,4,7,${c})`;cx.fillRect(0,0,W,H);}
+  // grão
+  cx.save();cx.globalAlpha=0.05;let s=Math.floor(t*30)*9301;for(let i=0;i<500;i++){s=(s*9301+49297)%233280;const px=s/233280*W;s=(s*9301+49297)%233280;const py=s/233280*H;cx.fillStyle='#fff';cx.fillRect(px,py,2,2);}cx.restore();
+}
+window.render=render;window.TOTAL=TOTAL;
+</script></body></html>

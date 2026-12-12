@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fontes/fontes.css"><style>
+:root{--osso:#F0E6DD;--brasa:#F55D18;--preto:#08080A}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--preto);font-family:'Inter Display','Inter',sans-serif;color:var(--osso)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+.ph{position:absolute;left:0;right:0;top:0;height:1200px;overflow:hidden}
+.ph img{position:absolute;left:50%;top:0;height:100%;width:100%;object-fit:cover;transform-origin:50% 30%}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.45) 0%,rgba(8,8,10,0) 16%,rgba(8,8,10,0) 52%,rgba(8,8,10,.88) 86%,var(--preto) 100%)}
+.top{position:absolute;top:70px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.marca{display:flex;align-items:center;gap:18px;font-weight:900;font-style:italic;font-size:34px}
+.marca img{width:84px;height:84px;border-radius:18px}
+.cont{background:rgba(8,8,10,.6);padding:8px 14px;font-family:'JetBrains Mono';font-weight:800;font-size:30px}
+.cont b{color:var(--brasa)}
+.tag{position:absolute;left:50px;top:965px;z-index:4;white-space:nowrap;background:var(--brasa);color:var(--preto);font-weight:900;font-style:italic;line-height:1;padding:16px 34px 20px;transform:skewX(-10deg);letter-spacing:-.02em;text-transform:uppercase;box-shadow:14px 14px 0 rgba(0,0,0,.55)}
+.man{position:absolute;left:60px;right:60px;top:1150px;z-index:4;font-weight:900;font-style:italic;font-size:92px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
+.man span{display:inline-block;margin-right:.22em}
+.man .k{color:var(--brasa)}
+.num{position:absolute;right:60px;top:690px;z-index:4;text-align:right;font-weight:900;font-style:italic;transform-origin:100% 50%}
+.num .v{font-size:150px;line-height:.9;letter-spacing:-.04em;text-shadow:0 8px 30px rgba(0,0,0,.6)}
+.num .l{font-family:'JetBrains Mono';font-size:28px;font-weight:800;letter-spacing:.1em;color:var(--brasa);background:rgba(8,8,10,.6);display:inline-block;padding:4px 10px;margin-bottom:8px}
+.leg{position:absolute;left:60px;right:60px;bottom:240px;z-index:5;font-weight:800;font-size:58px;line-height:1.18;color:rgba(240,230,221,.42);text-align:center}
+.leg .d{color:var(--osso)}
+.leg .a{color:var(--preto);background:var(--osso);padding:0 10px;border-radius:6px}
+.fonte{position:absolute;right:60px;top:170px;z-index:5;font-family:'JetBrains Mono';font-weight:800;font-size:26px;letter-spacing:.08em;background:rgba(8,8,10,.7);padding:6px 12px;color:rgba(240,230,221,.85)}
+.fonte b{color:var(--brasa)}
+.barra{position:absolute;left:60px;right:60px;bottom:150px;height:10px;background:rgba(240,230,221,.15);z-index:5}
+.barra div{height:100%;background:var(--brasa)}
+.wipe{position:absolute;top:-300px;bottom:-300px;width:900px;background:var(--brasa);transform:skewX(-14deg);z-index:9}
+.wipe2{position:absolute;top:-300px;bottom:-300px;width:120px;background:var(--osso);transform:skewX(-14deg);z-index:9}
+.flash{position:absolute;inset:0;background:#fff;z-index:8;pointer-events:none}
+.stripe{position:absolute;left:-200px;width:1500px;height:56px;transform:rotate(-10deg);background:var(--brasa)}
+.stripe.b{background:var(--osso);height:18px}
+.big{position:absolute;left:60px;right:60px;font-weight:900;font-style:italic;line-height:.88;letter-spacing:-.05em;text-transform:uppercase}
+.big em{color:var(--brasa)}
+.data{position:absolute;left:66px;font-family:'JetBrains Mono';font-weight:800;font-size:40px;letter-spacing:.14em}
+.grain{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);z-index:7;pointer-events:none}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(0,0,0,.55);z-index:6;pointer-events:none}
+</style></head><body><div id="st"></div>
+<script>
+/* MOLDE TRAVADO do Giro Esportivo v2 (aprovado pelo Leandro em 08/12/2026).
+   NÃO EDITE este arquivo pra fazer um Giro: escreva só o dados.json da pasta e rode montar.js.
+   Os dados entram em window.DADOS (formato em dados-exemplo.json). */
+/*DADOS*/
+const D=window.DADOS;
+const SEG=D.cenas.map(c=>({...c}));
+const TOTAL=D.total, NOT=SEG.filter(c=>!c.tipo).length;
+const TEMPOS=SEG.map(c=>({t0:c.t0,dur:c.dur,words:c.palavras,fonte:c.fonte}));
+SEG.forEach((s,i)=>{s.t0=TEMPOS[i].t0;s.dur=TEMPOS[i].dur;s.w=TEMPOS[i].words;s.fonte=TEMPOS[i].fonte;});
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const eo=x=>1-Math.pow(1-cl(x),3); const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function legenda(s,u){
+  const t=s.t0+u, W=s.w; let k=0; for(let j=0;j<W.length;j++){if(W[j][1]<=t+0.02)k=j;}
+  const ci=Math.floor(k/6), ch=W.slice(ci*6,ci*6+6), wi=k-ci*6;
+  return '<div class="leg">'+ch.map((x,j)=>`<span class="${j<wi?'d':j==wi?'a':''}">${x[0]}</span>`).join(' ')+'</div>';
+}
+function render(t){
+  let i=SEG.findIndex(s=>t>=s.t0&&t<s.t0+s.dur); if(i<0)i=SEG.length-1; const s=SEG[i]; const u=t-s.t0;
+  let h='';
+  const marca=n=>`<div class="top"><div class="marca"><img src="logo-entrelinhas.png">${n}</div>${s.tipo?'':`<div class="cont"><b>0${i}</b> / 0${NOT}</div>`}</div>`;
+  if(s.tipo==='ab'){
+    const a=eo(u/0.5), b=eo((u-0.25)/0.5);
+    h+=`<div class="stripe" style="top:250px;transform:rotate(-10deg) translateX(${(1-a)*-1500}px)"></div><div class="stripe b" style="top:330px;transform:rotate(-10deg) translateX(${(1-b)*1500}px)"></div>`;
+    h+=marca('ENTRELINHAS');
+    const g=back((u-0.3)/0.45), e=back((u-0.55)/0.45);
+    h+=`<div class="big" style="top:620px;font-size:180px"><div style="transform:translateX(${(1-g)*-700}px);opacity:${cl(g*3)}">Giro</div><div style="transform:translateX(${(1-e)*900}px);opacity:${cl(e*3)}"><em>Esportivo</em></div></div>`;
+    h+=`<div class="data" style="top:1020px;opacity:${eo((u-0.9)/0.4)}">${D.data_tela}</div>`;
+    h+=legenda(s,u);
+  } else if(s.tipo==='fim'){
+    const l=back(u/0.5);
+    h+=`<div class="stripe" style="top:230px;transform:rotate(-10deg) translateX(${(1-eo(u/0.5))*1500}px)"></div><div class="stripe b" style="top:310px;transform:rotate(-10deg) translateX(${(1-eo((u-0.2)/0.5))*-1500}px)"></div>`;
+    h+=marca('ENTRELINHAS');
+    h+=`<img src="logo-entrelinhas.png" style="position:absolute;left:50%;top:400px;width:440px;margin-left:-220px;mix-blend-mode:lighten;transform:scale(${0.6+0.4*l}) rotate(${(1-l)*-8}deg);opacity:${cl(l*2)}">`;
+    h+=`<div class="big" style="top:930px;font-size:140px;opacity:${eo((u-0.4)/0.4)};transform:translateY(${(1-eo((u-0.4)/0.4))*60}px)">Amanhã,<br><em>22h</em>,<br>tem mais.</div>`;
+    h+=`<div class="data" style="top:1390px;font-size:34px;color:rgba(240,230,221,.75);opacity:${eo((u-0.9)/0.4)}">@SC_ENTRELINHAS</div>`;
+    h+=legenda(s,u);
+  } else {
+    const z=1.14-0.14*cl(u/s.dur);
+    h+=`<div class="ph"><img src="${s.img}" style="object-position:${s.pos};transform:translateX(-50%) scale(${z})"></div>`;
+    h+=marca('GIRO');
+    if(s.num){const p=back((u-1.1)/0.45);h+=`<div class="num" style="transform:scale(${p});opacity:${cl(p*2)}"><div class="l">${s.num[1]}</div><div class="v">${s.num[0]}</div></div>`;}
+    const tg=back((u-0.25)/0.45);
+    h+=`<div class="tag" style="font-size:${s.ts}px;transform:skewX(-10deg) translateX(${(1-tg)*-900}px)"><span style="display:inline-block;transform:skewX(10deg)">${s.tag}</span></div>`;
+    h+='<div class="man">'+s.man.map((w,j)=>{const p=eo((u-0.55-j*0.09)/0.3);const k=w.startsWith('*');return `<span class="${k?'k':''}" style="opacity:${p};transform:translateY(${(1-p)*50}px)">${w.replace(/\*/g,'')}</span>`}).join('')+'</div>';
+    if(s.fonte)h+=`<div class="fonte" style="opacity:${eo((u-0.6)/0.4)}"><b>FONTE</b> · ${s.fonte.toUpperCase()}</div>`;
+    h+=legenda(s,u);
+    const f=1-cl(u/0.25); if(f>0)h+=`<div class="flash" style="opacity:${f*0.35}"></div>`;
+  }
+  h+=`<div class="barra"><div style="width:${cl(t/TOTAL)*100}%"></div></div>`;
+  // transição: faixa laranja varrendo na troca de bloco
+  const nx=SEG[i+1]; const toEnd=s.t0+s.dur-t;
+  const wipe=(p)=>{const x=-1400+p*3000;return `<div class="wipe" style="left:${x}px"></div><div class="wipe2" style="left:${x+950}px"></div>`};
+  if(nx&&toEnd<0.25) h+=wipe(0.5*(1-toEnd/0.25));
+  if(i>0&&u<0.25) h+=wipe(0.5+0.5*(u/0.25));
+  h+='<div class="vig"></div><div class="grain"></div>';
+  document.getElementById('st').innerHTML=h;
+}
+window.render=render; window.TOTAL=TOTAL; window.SEG=SEG;
+</script></body></html>

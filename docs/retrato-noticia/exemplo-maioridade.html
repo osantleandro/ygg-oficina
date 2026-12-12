@@ -1,0 +1,221 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#18110c}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+.cena{position:absolute;inset:0;transform-origin:50% 45%}
+.papel{background:none}
+.escuro{background:radial-gradient(ellipse at 50% 42%,#2a1d14 0%,#170f0a 62%,#0c0806 100%)}
+.moldura{position:absolute;inset:60px;border:2px solid rgba(201,164,92,.55)}
+.moldura i{position:absolute;width:18px;height:18px;background:#c9a45c;transform:rotate(45deg)}
+.el{position:absolute;left:50%;top:0;transform-origin:50% 50%}
+.print{background:#fff;padding:22px 22px 18px;box-shadow:0 18px 40px rgba(40,25,10,.45),0 2px 6px rgba(0,0,0,.3)}
+.print .img{position:relative}
+.print img{display:block;width:100%}
+.hl{position:absolute;background:rgba(255,214,0,.55);mix-blend-mode:multiply;border-radius:3px}
+.cred{font-family:Cour;font-size:27px;color:#3a2e24;margin-top:14px;letter-spacing:.02em}
+.fita{position:absolute;width:150px;height:44px;background:rgba(236,226,196,.82);box-shadow:0 2px 4px rgba(0,0,0,.15);top:-20px}
+.pol{background:#f7f1e4;padding:22px 22px 0;box-shadow:0 18px 40px rgba(40,25,10,.5)}
+.pol img{display:block;width:100%}
+.pol .nome{font-family:Hand;font-weight:700;font-size:54px;color:#2c241e;text-align:center;padding:8px 0 0}
+.pol .cr{font-family:Cour;font-size:22px;color:#5a4b3c;text-align:center;padding:0 0 16px}
+.mao{font-family:Hand;font-weight:700;color:#a81c1a;white-space:nowrap}
+.carimbo{font-family:CourB;color:#a81c1a;border:7px solid #a81c1a;padding:10px 28px;letter-spacing:.06em;white-space:nowrap;opacity:.88;border-radius:8px}
+.ticket{background:#f7f1e4;padding:16px 40px;box-shadow:0 10px 24px rgba(40,25,10,.4);white-space:nowrap;text-align:center}
+.ticket b{font-family:Play;font-weight:900;color:#a81c1a;font-size:64px;margin-right:22px}
+.ticket span{font-family:Play;font-weight:700;color:#2c241e;font-size:46px;letter-spacing:.04em}
+.numcard{background:#f7f1e4;box-shadow:0 18px 40px rgba(40,25,10,.45);text-align:center;padding:0 0 26px;width:640px}
+.numcard .faixa{background:#a81c1a;color:#f7f1e4;font-family:CourB;font-size:30px;letter-spacing:.12em;padding:12px}
+.numcard .n{font-family:Play;font-weight:900;color:#2c241e;font-size:150px;line-height:1.1}
+.numcard .s{font-family:Cour;font-size:30px;color:#5a4b3c}
+.topo{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:CourB;font-size:28px;letter-spacing:.22em;color:rgba(60,45,35,.75);z-index:5}
+.topo.cl{color:rgba(230,215,185,.7)}
+.topo{color:rgba(239,226,196,.78)!important}
+.bgi{position:absolute;inset:-40px;background-size:cover;background-position:center}
+.bgc{position:absolute;top:196px;left:0;right:0;text-align:center;font-family:Cour;font-size:20px;letter-spacing:.14em;color:rgba(239,226,196,.55);z-index:5}
+.mao{color:#f3dfb4!important;text-shadow:0 3px 12px rgba(0,0,0,.8)}
+.carimbo{background:rgba(239,226,196,.92);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.big{font-family:Play;font-weight:900;color:#efe2c8;text-align:center;white-space:nowrap}
+#leg{position:absolute;left:50%;top:1300px;z-index:9}
+#leg .tira{background:#efe2c4;padding:14px 34px 18px;box-shadow:0 10px 22px rgba(0,0,0,.35);font-family:CourB;font-size:50px;white-space:nowrap;transform:translateX(-50%) rotate(-1deg)}
+#leg w{display:inline-block;margin:0 9px;position:relative}
+#leg w.k{color:#a81c1a}
+#leg w.k::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:4px;background:#a81c1a;opacity:.85}
+#grain{position:absolute;inset:-200px;background:url(midia/grain.png);z-index:20;pointer-events:none}
+#luz{position:absolute;inset:0;z-index:19;background:#000;pointer-events:none}
+
+/* ===== BRANDBOOK V2 (documental contemporânea) ===== */
+@font-face{font-family:Anton;src:url(fontes/Anton.woff2)}
+@font-face{font-family:Man;font-weight:500;src:url(fontes/Manrope-500.woff2)}
+@font-face{font-family:Man;font-weight:700;src:url(fontes/Manrope-700.woff2)}
+@font-face{font-family:Man;font-weight:800;src:url(fontes/Manrope-800.woff2)}
+html,body{background:#111}
+.escuro{background:#111}
+.moldura{border-color:rgba(241,232,216,.28)}.moldura i{background:#C42822}
+.print{box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.hl{background:rgba(196,40,34,.30)}
+.cred{font-family:Man;font-weight:800;font-size:24px;color:#383838;letter-spacing:.06em}
+.fita{background:rgba(241,232,216,.85)}
+.pol{background:#F1E8D8;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.pol img{filter:grayscale(1) contrast(1.25) brightness(1.02)}
+.pol .nome{font-family:Anton;font-weight:400;font-size:52px;color:#111;text-transform:uppercase;letter-spacing:.01em;padding:12px 0 2px}
+.pol .cr{font-family:Man;font-weight:500;font-size:20px;color:#383838}
+.mao{font-family:Anton!important;font-weight:400!important;color:#F1E8D8!important;text-shadow:none!important;text-transform:uppercase;background:#C42822;padding:6px 26px 10px;box-shadow:0 12px 28px rgba(0,0,0,.5);font-size:.82em}
+.carimbo{font-family:Anton;font-weight:400;color:#111;border:0;border-radius:0;background:#F1E8D8!important;opacity:1;padding:8px 30px 12px;letter-spacing:.01em;box-shadow:0 14px 30px rgba(0,0,0,.55);border-left:16px solid #C42822}
+.ticket{background:#F1E8D8;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.ticket b{font-family:Anton;font-weight:400;color:#C42822}
+.ticket span{font-family:Anton;font-weight:400;color:#111;letter-spacing:.02em}
+.numcard{background:#F1E8D8;box-shadow:0 22px 50px rgba(0,0,0,.6)}
+.numcard .faixa{background:#C42822;color:#F1E8D8;font-family:Man;font-weight:800;font-size:28px}
+.numcard .n{font-family:Anton;font-weight:400;color:#111;font-size:160px}
+.numcard .s{font-family:Man;font-weight:700;color:#383838}
+.topo{font-family:Man;font-weight:800;font-size:26px;letter-spacing:.2em;color:rgba(241,232,216,.8)!important}
+.bgc{font-family:Man;font-weight:500;color:rgba(241,232,216,.5);letter-spacing:.1em}
+.big{font-family:Anton;font-weight:400;color:#F1E8D8;text-shadow:0 6px 30px rgba(0,0,0,.85);text-transform:uppercase;letter-spacing:.005em}
+#leg .tira{background:#F1E8D8;font-family:Man;font-weight:800;font-size:48px;transform:translateX(-50%);box-shadow:0 12px 26px rgba(0,0,0,.5)}
+#leg w.k{color:#C42822}#leg w.k::after{background:#C42822}
+</style></head><body><div id="st"></div><script>
+const PR = {"manchete": {"w": 655, "h": 240, "hl": [[23, 271, 107]]}, "votos": {"w": 1012, "h": 195, "hl": [[16, 484, 22], [390, 914, 99], [16, 144, 137]]}, "pecs": {"w": 1012, "h": 275, "hl": [[16, 304, 62]]}, "bi": {"w": 1012, "h": 275, "hl": [[890, 968, 215], [16, 219, 253]]}, "separados": {"w": 1012, "h": 195, "hl": [[568, 950, 60], [16, 412, 99]]}, "irretro": {"w": 1012, "h": 308, "hl": [[16, 987, 176]]}, "taliria": {"w": 1012, "h": 335, "hl": [[16, 994, 162]]}, "lula": {"w": 1300, "h": 270, "hl": [[703, 980, 103], [510, 876, 151]]}, "votacao": {"w": 1300, "h": 285, "hl": [[160, 792, 73]]}, "senado": {"w": 1300, "h": 285, "hl": [[791, 1012, 217]]}, "alcolumbre": {"w": 1300, "h": 105, "hl": [[753, 1208, 31]]}};
+const PAL = [{"p": "Dezesseis", "ini": 0.0, "fim": 0.72}, {"p": "anos.", "ini": 0.8, "fim": 1.44}, {"p": "Qualquer", "ini": 1.6, "fim": 2.08}, {"p": "crime.", "ini": 2.24, "fim": 2.92}, {"p": "Foi", "ini": 3.2, "fim": 3.36}, {"p": "isso", "ini": 3.44, "fim": 3.6}, {"p": "que", "ini": 3.64, "fim": 3.68}, {"p": "a", "ini": 3.72, "fim": 3.76}, {"p": "comissão", "ini": 3.84, "fim": 4.16}, {"p": "especial", "ini": 4.24, "fim": 4.64}, {"p": "da", "ini": 4.72, "fim": 4.8}, {"p": "Câmara", "ini": 4.88, "fim": 5.2}, {"p": "aprovou", "ini": 5.28, "fim": 5.76}, {"p": "nesta", "ini": 5.88, "fim": 6.08}, {"p": "terça.", "ini": 6.16, "fim": 6.84}, {"p": "Vinte", "ini": 7.12, "fim": 7.36}, {"p": "e", "ini": 7.4, "fim": 7.44}, {"p": "dois", "ini": 7.48, "fim": 7.6}, {"p": "votos", "ini": 7.68, "fim": 8.0}, {"p": "a", "ini": 8.08, "fim": 8.16}, {"p": "sete", "ini": 8.28, "fim": 8.48}, {"p": "para", "ini": 8.8, "fim": 8.96}, {"p": "baixar", "ini": 9.0, "fim": 9.36}, {"p": "a", "ini": 9.4, "fim": 9.44}, {"p": "maioridade", "ini": 9.52, "fim": 10.0}, {"p": "penal", "ini": 10.08, "fim": 10.4}, {"p": "de", "ini": 10.48, "fim": 10.56}, {"p": "dezoito", "ini": 10.64, "fim": 11.04}, {"p": "para", "ini": 11.36, "fim": 11.52}, {"p": "dezesseis", "ini": 11.6, "fim": 12.24}, {"p": "anos.", "ini": 12.32, "fim": 12.96}, {"p": "Não", "ini": 13.2, "fim": 13.36}, {"p": "só", "ini": 13.44, "fim": 13.6}, {"p": "nos", "ini": 13.68, "fim": 13.76}, {"p": "crimes", "ini": 13.84, "fim": 14.08}, {"p": "hediondos.", "ini": 14.2, "fim": 14.96}, {"p": "Em", "ini": 15.12, "fim": 15.2}, {"p": "todos.", "ini": 15.36, "fim": 16.12}, {"p": "O", "ini": 16.4, "fim": 16.44}, {"p": "relator", "ini": 16.48, "fim": 16.96}, {"p": "é", "ini": 17.04, "fim": 17.12}, {"p": "Mendonça", "ini": 17.16, "fim": 17.6}, {"p": "Filho,", "ini": 17.76, "fim": 18.12}, {"p": "do", "ini": 18.16, "fim": 18.24}, {"p": "PL", "ini": 18.32, "fim": 18.64}, {"p": "de", "ini": 18.72, "fim": 18.8}, {"p": "Pernambuco.", "ini": 18.84, "fim": 19.52}, {"p": "O", "ini": 20.0, "fim": 20.08}, {"p": "texto", "ini": 20.16, "fim": 20.56}, {"p": "junta", "ini": 20.64, "fim": 20.88}, {"p": "três", "ini": 20.96, "fim": 21.2}, {"p": "propostas.", "ini": 21.28, "fim": 22.16}, {"p": "A", "ini": 22.32, "fim": 22.4}, {"p": "mais", "ini": 22.44, "fim": 22.56}, {"p": "antiga", "ini": 22.64, "fim": 23.04}, {"p": "é", "ini": 23.28, "fim": 23.36}, {"p": "de", "ini": 23.4, "fim": 23.44}, {"p": "dois", "ini": 23.52, "fim": 23.68}, {"p": "mil", "ini": 23.76, "fim": 23.84}, {"p": "e", "ini": 23.92, "fim": 24.0}, {"p": "quinze.", "ini": 24.08, "fim": 24.48}, {"p": "Pelo", "ini": 24.88, "fim": 25.04}, {"p": "texto,", "ini": 25.12, "fim": 25.76}, {"p": "o", "ini": 25.8, "fim": 25.84}, {"p": "adolescente", "ini": 25.92, "fim": 26.48}, {"p": "cumpre", "ini": 26.56, "fim": 26.8}, {"p": "a", "ini": 26.84, "fim": 26.88}, {"p": "pena", "ini": 26.96, "fim": 27.2}, {"p": "separado", "ini": 27.28, "fim": 27.84}, {"p": "dos", "ini": 27.92, "fim": 28.0}, {"p": "adultos.", "ini": 28.2, "fim": 28.64}, {"p": "E", "ini": 28.96, "fim": 29.0}, {"p": "a", "ini": 29.04, "fim": 29.08}, {"p": "mudança", "ini": 29.12, "fim": 29.6}, {"p": "não", "ini": 29.84, "fim": 30.0}, {"p": "vale", "ini": 30.08, "fim": 30.32}, {"p": "para", "ini": 30.4, "fim": 30.56}, {"p": "trás.", "ini": 30.64, "fim": 31.32}, {"p": "Tem", "ini": 31.6, "fim": 31.76}, {"p": "dinheiro", "ini": 31.84, "fim": 32.16}, {"p": "também:", "ini": 32.2, "fim": 32.96}, {"p": "nove", "ini": 33.04, "fim": 33.28}, {"p": "vírgula", "ini": 33.44, "fim": 33.76}, {"p": "seis", "ini": 33.84, "fim": 34.08}, {"p": "bilhões", "ini": 34.24, "fim": 34.72}, {"p": "de", "ini": 34.8, "fim": 34.84}, {"p": "reais", "ini": 34.88, "fim": 35.28}, {"p": "até", "ini": 35.52, "fim": 35.76}, {"p": "dois", "ini": 35.8, "fim": 35.92}, {"p": "mil", "ini": 36.08, "fim": 36.16}, {"p": "e", "ini": 36.2, "fim": 36.24}, {"p": "vinte", "ini": 36.293, "fim": 36.4}, {"p": "e", "ini": 36.48, "fim": 36.52}, {"p": "nove,", "ini": 36.56, "fim": 37.12}, {"p": "para", "ini": 37.16, "fim": 37.2}, {"p": "a", "ini": 37.24, "fim": 37.28}, {"p": "segurança", "ini": 37.36, "fim": 37.76}, {"p": "pública", "ini": 37.92, "fim": 38.32}, {"p": "e", "ini": 38.48, "fim": 38.56}, {"p": "para", "ini": 38.64, "fim": 38.72}, {"p": "os", "ini": 38.8, "fim": 38.88}, {"p": "presídios.", "ini": 39.0, "fim": 39.92}, {"p": "Do", "ini": 40.24, "fim": 40.32}, {"p": "outro", "ini": 40.4, "fim": 40.56}, {"p": "lado,", "ini": 40.64, "fim": 41.12}, {"p": "PT", "ini": 41.2, "fim": 41.6}, {"p": "e", "ini": 41.76, "fim": 41.8}, {"p": "PSOL.", "ini": 41.84, "fim": 42.32}, {"p": "Talíria", "ini": 42.8, "fim": 43.12}, {"p": "Petrone", "ini": 43.2, "fim": 43.68}, {"p": "chamou", "ini": 43.72, "fim": 44.0}, {"p": "o", "ini": 44.027, "fim": 44.053}, {"p": "Estatuto", "ini": 44.08, "fim": 44.56}, {"p": "da", "ini": 44.64, "fim": 44.72}, {"p": "Criança", "ini": 44.8, "fim": 45.12}, {"p": "e", "ini": 45.16, "fim": 45.2}, {"p": "do", "ini": 45.24, "fim": 45.28}, {"p": "Adolescente", "ini": 45.32, "fim": 45.92}, {"p": "de", "ini": 46.24, "fim": 46.32}, {"p": "conquista", "ini": 46.4, "fim": 46.96}, {"p": "civilizacional.", "ini": 47.12, "fim": 48.16}, {"p": "E", "ini": 48.48, "fim": 48.56}, {"p": "o", "ini": 48.6, "fim": 48.64}, {"p": "governo", "ini": 48.68, "fim": 49.04}, {"p": "Lula", "ini": 49.12, "fim": 49.36}, {"p": "só", "ini": 49.6, "fim": 49.72}, {"p": "aceitava", "ini": 49.76, "fim": 50.24}, {"p": "reduzir", "ini": 50.32, "fim": 50.72}, {"p": "nos", "ini": 50.8, "fim": 50.96}, {"p": "crimes", "ini": 51.04, "fim": 51.28}, {"p": "hediondos.", "ini": 51.4, "fim": 52.32}, {"p": "Agora", "ini": 52.64, "fim": 53.04}, {"p": "vem", "ini": 53.12, "fim": 53.2}, {"p": "o", "ini": 53.24, "fim": 53.28}, {"p": "plenário.", "ini": 53.4, "fim": 53.84}, {"p": "São", "ini": 54.16, "fim": 54.32}, {"p": "trezentos", "ini": 54.4, "fim": 54.96}, {"p": "e", "ini": 55.0, "fim": 55.04}, {"p": "oito", "ini": 55.08, "fim": 55.2}, {"p": "votos", "ini": 55.36, "fim": 55.68}, {"p": "de", "ini": 55.76, "fim": 55.84}, {"p": "quinhentos", "ini": 55.92, "fim": 56.32}, {"p": "e", "ini": 56.4, "fim": 56.48}, {"p": "treze,", "ini": 56.56, "fim": 57.04}, {"p": "em", "ini": 57.12, "fim": 57.2}, {"p": "dois", "ini": 57.24, "fim": 57.44}, {"p": "turnos.", "ini": 57.52, "fim": 58.08}, {"p": "Depois,", "ini": 58.48, "fim": 59.04}, {"p": "o", "ini": 59.2, "fim": 59.28}, {"p": "Senado:", "ini": 59.36, "fim": 60.16}, {"p": "quarenta", "ini": 60.2, "fim": 60.52}, {"p": "e", "ini": 60.56, "fim": 60.64}, {"p": "nove", "ini": 60.68, "fim": 60.88}, {"p": "de", "ini": 61.04, "fim": 61.12}, {"p": "oitenta", "ini": 61.2, "fim": 61.52}, {"p": "e", "ini": 61.6, "fim": 61.64}, {"p": "um.", "ini": 61.68, "fim": 62.32}, {"p": "E", "ini": 62.36, "fim": 62.4}, {"p": "Davi", "ini": 62.44, "fim": 62.72}, {"p": "Alcolumbre", "ini": 62.8, "fim": 63.36}, {"p": "já", "ini": 63.4, "fim": 63.52}, {"p": "avisou:", "ini": 63.68, "fim": 64.32}, {"p": "se", "ini": 64.4, "fim": 64.48}, {"p": "a", "ini": 64.52, "fim": 64.56}, {"p": "Câmara", "ini": 64.64, "fim": 64.96}, {"p": "votar,", "ini": 65.0, "fim": 65.68}, {"p": "ele", "ini": 65.8, "fim": 65.92}, {"p": "vota.", "ini": 65.96, "fim": 66.68}, {"p": "Dezesseis", "ini": 67.04, "fim": 67.52}, {"p": "anos", "ini": 67.6, "fim": 67.92}, {"p": "é", "ini": 68.16, "fim": 68.24}, {"p": "idade", "ini": 68.44, "fim": 68.64}, {"p": "de", "ini": 68.68, "fim": 68.72}, {"p": "responder", "ini": 68.84, "fim": 69.2}, {"p": "como", "ini": 69.28, "fim": 69.44}, {"p": "adulto?", "ini": 69.6, "fim": 69.92}, {"p": "Comenta", "ini": 70.32, "fim": 70.64}, {"p": "aqui.", "ini": 70.68, "fim": 71.2}];
+const FIM = 73.6;
+// ---------- cenas ----------
+const S = [
+ {a:0, b:3.1, esc:1, bg:'congresso', els:[
+   {t:0.05, k:'big', txt:'16 ANOS.', size:170, y:640},
+   {t:1.6, k:'carimbo', txt:'QUALQUER CRIME', size:72, y:900, rot:-6}]},
+ {a:3.1, b:7.0, bg:'camara', els:[
+   {t:3.1, k:'ticket', n:'I', txt:'A COMISSÃO', y:330, rot:-2},
+   {t:3.3, k:'print', p:'manchete', w:900, y:690, rot:1.2, hl:[3.85], cred:'AGÊNCIA CÂMARA · 08/12/2026'},
+   {t:5.9, k:'mao', txt:'terça, 08/12', size:76, y:1060, x:150, rot:-4}]},
+ {a:7.0, b:16.3, bg:'camara', els:[
+   {t:7.0, k:'print', p:'votos', w:1000, y:600, rot:-1, hl:[7.15, 13.2, 14.1], cred:'AGÊNCIA CÂMARA · 08/12/2026'},
+   {t:7.6, k:'carimbo', txt:'22 × 7', size:96, y:1000, x:-180, rot:-8},
+   {t:9.5, k:'mao', txt:'18 → 16 anos', size:84, y:1130, x:160, rot:-3}]},
+ {a:16.3, b:19.9, bg:'camara', els:[
+   {t:16.3, k:'pol', f:'mendonca', w:620, y:760, rot:2.5, nome:'Mendonça Filho', cr:'Foto: Bruno Spada / Câmara · 08/12/2026'},
+   {t:17.3, k:'mao', txt:'o relator', size:88, y:330, x:-170, rot:-6},
+   {t:18.3, k:'carimbo', txt:'PL-PE', size:70, y:350, x:260, rot:7}]},
+ {a:19.9, b:24.8, bg:'camara', els:[
+   {t:19.9, k:'print', p:'pecs', w:1000, y:640, rot:1, hl:[20.9], cred:'AGÊNCIA CÂMARA · 08/12/2026'},
+   {t:22.4, k:'numcard', faixa:'A MAIS ANTIGA', n:'2015', s:'PEC 32/2015', y:1010, rot:-2, w:520}]},
+ {a:24.8, b:28.9, bg:'camara', els:[
+   {t:24.8, k:'print', p:'separados', w:1000, y:640, rot:-1.2, hl:[27.25], cred:'AGÊNCIA CÂMARA · 08/12/2026'},
+   {t:27.4, k:'mao', txt:'longe dos adultos', size:80, y:1000, rot:-3}]},
+ {a:28.9, b:31.5, bg:'camara', els:[
+   {t:28.9, k:'print', p:'irretro', w:1000, y:620, rot:1, hl:[29.7], cred:'AGÊNCIA CÂMARA · 08/12/2026'},
+   {t:29.9, k:'carimbo', txt:'NÃO RETROAGE', size:70, y:1040, rot:-7}]},
+ {a:31.5, b:40.1, bg:'camara', els:[
+   {t:31.5, k:'print', p:'bi', w:1000, y:560, rot:-1, zoom:1.1, hl:[33.0, 35.5], cred:'AGÊNCIA CÂMARA · 08/12/2026'},
+   {t:33.0, k:'numcard', faixa:'SEGURANÇA E PRESÍDIOS', n:'R$ 9,6 bi', s:'até 2029', y:1000, rot:2, w:680}]},
+ {a:40.1, b:48.4, bg:'camara2', els:[
+   {t:40.1, k:'ticket', n:'II', txt:'O OUTRO LADO', y:330, rot:2},
+   {t:41.1, k:'carimbo', txt:'PT E PSOL', size:64, y:600, x:230, rot:-6},
+   {t:42.7, k:'pol', f:'taliria', w:360, y:650, x:-230, rot:-4, nome:'Talíria Petrone', cr:'Cleia Viana / Câmara · 2019', ns:42, crs:17},
+   {t:44.0, k:'print', p:'taliria', w:1000, y:1090, rot:1.5, zoom:1, hl:[44.1], cred:'AGÊNCIA CÂMARA · 08/12/2026'}]},
+ {a:48.4, b:52.5, bg:'camara2', els:[
+   {t:48.4, k:'pol', f:'lula', w:380, y:560, x:-220, rot:3, nome:'Lula', cr:'Ricardo Stuckert / PR · 2023', ns:44, crs:17},
+   {t:49.3, k:'print', p:'lula', w:1000, y:1070, rot:-1.5, zoom:1, hl:[49.6, 50.9], cred:'O TEMPO · 08/12/2026'}]},
+ {a:52.5, b:62.3, bg:'camara2', bg2:{t:58.4,k:'senado'}, els:[
+   {t:52.5, k:'ticket', n:'III', txt:'A CONTA', y:330, rot:-2},
+   {t:53.2, k:'print', p:'votacao', w:1000, y:640, rot:1, hl:[54.2, 60.1], cred:'O TEMPO · 08/12/2026'},
+   {t:54.4, k:'numcard', faixa:'CÂMARA · 2 TURNOS', n:'308', s:'de 513 votos', y:1010, rot:-2, w:480, ate:58.4},
+   {t:58.5, k:'numcard', faixa:'SENADO · 2 TURNOS', n:'49', s:'de 81 votos', y:1010, rot:2, w:480}]},
+ {a:62.3, b:66.9, bg:'senado', els:[
+   {t:62.3, k:'pol', f:'alcolumbre', w:480, y:600, rot:-2, nome:'Davi Alcolumbre', cr:'Agência Senado · 2017', ns:44, crs:18},
+   {t:63.6, k:'print', p:'alcolumbre', w:1000, y:1060, rot:1, hl:[64.4], cred:'O TEMPO · 08/12/2026'}]},
+ {a:66.9, b:FIM, esc:1, bg:'congresso2', els:[
+   {t:66.9, k:'big', txt:'16 anos é idade', size:92, y:560},
+   {t:67.7, k:'big', txt:'de responder', size:92, y:680},
+   {t:68.6, k:'big', txt:'como adulto?', size:92, y:800, red:1},
+   {t:70.4, k:'logo', y:1030}]},
+];
+PR.votacao.hl = PR.votacao.hl.concat(PR.senado.hl);
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}, eout=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+const st=document.getElementById('st');
+function mk(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+// monta DOM
+S.forEach((c,i)=>{
+  const cn=mk(`<div class="cena escuro"></div>`);
+  const CRED={"congresso": "IVOLINDBERGH / WIKIMEDIA", "congresso2": "STEVE EVANS / WIKIMEDIA", "camara": "JOSÉ CRUZ / AGÊNCIA BRASIL", "camara2": "JOSÉ CRUZ / AGÊNCIA BRASIL", "senado": "SENADO FEDERAL"};
+  c.bgn=mk(`<div class="bgi" style="background-image:url(midia/bg_${c.bg}.jpg)"></div>`); cn.appendChild(c.bgn);
+  if(c.bg2){c.bgn2=mk(`<div class="bgi" style="background-image:url(midia/bg_${c.bg2.k}.jpg);opacity:0"></div>`); cn.appendChild(c.bgn2);}
+  c.crn=mk(`<div class="bgc">FOTO DE FUNDO: ${CRED[c.bg]}</div>`); cn.appendChild(c.crn);
+  if(c.esc){const m=mk('<div class="moldura"><i style="left:-10px;top:-10px"></i><i style="right:-10px;top:-10px"></i><i style="left:-10px;bottom:-10px"></i><i style="right:-10px;bottom:-10px"></i></div>');cn.appendChild(m)}
+  cn.appendChild(mk(`<div class="topo ${c.esc?'cl':''}">RETRATO DO PODER · CONGRESSO</div>`));
+  c.els.forEach(e=>{
+    let h='';
+    if(e.k==='big') h=`<div class="el big" style="font-size:${e.size}px;${e.red?'color:#C42822':''}">${e.txt}</div>`;
+    if(e.k==='carimbo') h=`<div class="el carimbo" style="font-size:${e.size}px">${e.txt}</div>`;
+    if(e.k==='mao') h=`<div class="el mao" style="font-size:${e.size}px"><span class="tx">${e.txt}</span></div>`;
+    if(e.k==='ticket') h=`<div class="el ticket"><b>${e.n}</b><span>${e.txt}</span></div>`;
+    if(e.k==='numcard') h=`<div class="el numcard" style="width:${e.w}px"><div class="faixa">${e.faixa}</div><div class="n">${e.n}</div><div class="s">${e.s}</div></div>`;
+    if(e.k==='logo') h=`<div class="el" style="text-align:center"><img src="midia/logo.png" style="width:260px;border-radius:50%;box-shadow:0 0 0 6px #F1E8D8"><div style="font-family:Man;font-weight:800;font-size:44px;color:#F1E8D8;margin-top:24px;letter-spacing:.06em">@retrato_poder</div><div style="font-family:Man;font-weight:500;font-size:30px;color:rgba(241,232,216,.75);margin-top:14px">Por trás do poder, há sempre uma história.</div></div>`;
+    if(e.k==='pol') h=`<div class="el pol" style="width:${e.w}px"><div class="fita" style="left:${e.w/2-75}px;transform:rotate(-3deg)"></div><img src="midia/f_${e.f}.jpg"><div class="nome" style="${e.ns?'font-size:'+e.ns+'px':''}">${e.nome}</div><div class="cr" style="${e.crs?'font-size:'+e.crs+'px':''}">${e.cr}</div></div>`;
+    if(e.k==='print'){const m=PR[e.p], s=(e.w-44)/m.w;
+      const hls=m.hl.map((q,j)=>`<div class="hl" data-j="${j}" style="left:${q[0]*s-4}px;top:${(q[2]-17)*s}px;width:${(q[1]-q[0])*s+8}px;height:${34*s}px"></div>`).join('');
+      h=`<div class="el print" style="width:${e.w}px"><div class="fita" style="left:-40px;transform:rotate(-28deg)"></div><div class="fita" style="right:-40px;transform:rotate(26deg)"></div><div class="img"><img src="midia/p_${e.p}.jpg">${hls}</div><div class="cred" style="${e.cs?'font-size:'+e.cs+'px':''}">${e.cred}</div></div>`;}
+    e.node=mk(h); cn.appendChild(e.node);
+  });
+  c.node=cn; st.appendChild(cn);
+});
+// legenda
+const KEY=/^(dezesseis|dezoito|vinte|dois|sete|nove|seis|bilhões|trezentos|oito|quinhentos|treze|quarenta|oitenta|um|mendonça|filho|pl|talíria|petrone|lula|davi|alcolumbre|pt|psol|senado|câmara|plenário|maioridade|penal|hediondos|adultos|crime|todos|estatuto|quinze|turnos|adulto)$/i;
+const blocos=[]; let cur=[];
+PAL.forEach((w,i)=>{cur.push(w); const fimfrase=/[.,:;?!]$/.test(w.p); if(cur.length>=4||fimfrase){blocos.push(cur);cur=[]}});
+if(cur.length)blocos.push(cur);
+const leg=mk('<div id="leg"><div class="tira"></div></div>'); st.appendChild(leg);
+st.appendChild(mk('<div id="luz"></div>')); st.appendChild(mk('<div id="grain"></div>'));
+const tira=leg.firstElementChild; let blAtual=-1;
+const TOTAL=FIM;
+function render(t){
+  S.forEach((c,i)=>{
+    const a=c.a, b=c.b; let op=1;
+    if(t<a-0.001||t>b+0.3) {c.node.style.display='none';return}
+    c.node.style.display='block';
+    op = i===0?1:ease((t-a)/0.3);
+    c.node.style.opacity=op; c.node.style.zIndex=i;
+    const p=(t-a)/(b-a); c.node.style.transform=`scale(${1+0.02*p})`; c.bgn.style.transform=`scale(${1.04+0.06*p})`;
+    if(c.bg2){const q=ease((t-c.bg2.t)/0.6); c.bgn2.style.opacity=q; c.bgn2.style.transform=`scale(${1.04+0.06*p})`; c.crn.textContent='FOTO DE FUNDO: '+(q>0.5?'SENADO FEDERAL':'JOSÉ CRUZ / AGÊNCIA BRASIL');}
+    c.els.forEach(e=>{
+      const n=e.node, k=(t-e.t)/0.45, x=e.x||0, rot=e.rot||0;
+      if(t<e.t || (e.ate && t>e.ate)){n.style.opacity=0;return}
+      let ty=0, sc=1, r=rot, o=eout(k);
+      if(e.k==='carimbo'){sc=1+1.4*(1-eout((t-e.t)/0.25)); o=ease((t-e.t)/0.15)}
+      else if(e.k==='big'){ty=30*(1-eout(k))}
+      else if(e.k==='mao'){o=1}
+      else {ty=140*(1-eout(k)); r=rot+6*(1-eout(k))}
+      n.style.opacity=o;
+      if(e.k==='print'){
+        const m=PR[e.p], s=(e.w-44)/m.w, W0=n.offsetWidth, H0=n.offsetHeight;
+        const cs=m.hl.map(q=>[22+(q[0]+q[1])/2*s, 22+q[2]*s]);
+        let hx=cs[0][0], hy=cs[0][1];
+        for(let j=1;j<cs.length;j++){const tj=e.hl[j]!==undefined?e.hl[j]:e.hl[e.hl.length-1]; const qq=ease((t-tj)/0.6); hx+= (cs[j][0]-hx)*qq; hy+=(cs[j][1]-hy)*qq;}
+        const span=Math.max(...m.hl.map(q=>(q[1]-q[0])*s+8));
+        const Z=Math.max(1,Math.min(e.zoom||1.3, 960/span)), q0=ease((t-e.hl[0])/0.7), z=1+(Z-1)*q0;
+        // highlight atual (intervalo em x)
+        let a0=22+m.hl[0][0]*s-4, a1=22+m.hl[0][1]*s+4;
+        for(let j=1;j<m.hl.length;j++){const tj=e.hl[j]!==undefined?e.hl[j]:e.hl[e.hl.length-1]; const qq=ease((t-tj)/0.6); a0+=(22+m.hl[j][0]*s-4-a0)*qq; a1+=(22+m.hl[j][1]*s+4-a1)*qq;}
+        let L=540+x-z*W0/2;
+        if(L+z*a0<50) L=50-z*a0; if(L+z*a1>1030) L=1030-z*a1;
+        const by=e.y-H0/2+ty; const T=by+(1-z)*hy*0.5;
+        n.style.left='0px'; n.style.transformOrigin='0 0';
+        n.style.transform=`translate(${L}px, ${T}px) rotate(${r}deg) scale(${z})`;
+      } else
+      n.style.transform=`translate(calc(-50% + ${x}px), calc(${e.y}px - 50% + ${ty}px)) rotate(${r}deg) scale(${sc})`;
+      if(e.k==='mao'){const tx=n.querySelector('.tx'); const q=ease((t-e.t)/0.7); tx.style.clipPath=`inset(0 ${100-q*100}% 0 0)`; }
+      if(e.k==='print'){n.querySelectorAll('.hl').forEach(hn=>{const j=+hn.dataset.j; const t0=e.hl[j]!==undefined?e.hl[j]:e.hl[e.hl.length-1]; const q=ease((t-t0)/0.5); hn.style.clipPath=`inset(0 ${100-q*100}% 0 0)`; hn.style.opacity=t<t0?0:1;});}
+    });
+  });
+  // legenda
+  let bi=-1; for(let i=0;i<blocos.length;i++){ if(t>=blocos[i][0].ini-0.05) bi=i; }
+  const lastFim = bi>=0 ? blocos[bi][blocos[bi].length-1].fim : 0;
+  const nextIni = bi+1<blocos.length ? blocos[bi+1][0].ini : 1e9;
+  if(bi<0 || t>FIM-3.4 || (t>lastFim+0.6 && t<nextIni-0.05)){leg.style.opacity=0} else {
+    if(bi!==blAtual){tira.innerHTML=blocos[bi].map(w=>`<w data-k="${KEY.test(w.p.replace(/[.,:;?!]/g,''))?1:0}">${w.p}</w>`).join(''); blAtual=bi;}
+    const q=eout((t-blocos[bi][0].ini+0.05)/0.18); leg.style.opacity=q; leg.style.transform=`translateY(${18*(1-q)}px)`;
+    [...tira.children].forEach((wn,j)=>{const w=blocos[bi][j]; const dito=t>=w.ini; const kk=wn.dataset.k==='1'; wn.style.color=dito?(kk?'#C42822':'#111111'):'#929292'; wn.classList.toggle('k', dito && kk); });
+  }
+  document.getElementById('grain').style.transform=`translate(${(t*997%200)|0}px,${(t*613%200)|0}px)`;
+  document.getElementById('luz').style.opacity=0.03+0.025*Math.sin(t*7.3)*Math.sin(t*2.1);
+}
+render(0);
+</script></body></html>

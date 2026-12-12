@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Perfil Criminal · Como pegaram · molde 3D</title>
+<style>
+  @font-face { font-family: 'Mono'; src: url('../fontes/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Cap'; src: url('../fontes/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Fino'; src: url('../fontes/montserrat-latin-300-normal.woff2') format('woff2'); font-weight: 300; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas { display: block; }
+  .hud { position: absolute; font: 500 15px 'Mono', monospace; color: rgba(150,170,200,.75); letter-spacing: 1.5px; text-shadow: 0 1px 3px #000; z-index: 3; }
+  #cap { position: absolute; left: 0; right: 0; top: 980px; text-align: center; text-transform: uppercase; padding: 0 40px; z-index: 4;
+    font: 700 50px/1.1 'Cap', sans-serif; color: #fff; letter-spacing: -0.3px;
+    text-shadow: 0 0 2px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.25); -webkit-text-stroke: 0.6px rgba(0,0,0,.25); }
+  #cap b { color: #e0262f; font-weight: 700; }
+  #pbarw { position: absolute; left: 47px; right: 47px; top: 1170px; height: 3px; background: rgba(120,150,190,.18); z-index: 3; }
+  #pbar { height: 3px; background: rgba(140,180,225,.85); width: 0; }
+  #tag { position: absolute; left: 47px; right: 47px; top: 176px; font: 500 24px/1.45 'Mono', monospace; color: #dfe5ee; letter-spacing: 1.5px; text-shadow: 0 1px 4px #000, 0 0 12px rgba(0,0,0,.8); opacity: 0; z-index: 3; }
+  #tag span { color: #e0262f; font-size: 19px; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
+  #fecho { position: absolute; inset: 0; background: #0b0d12; opacity: 0; z-index: 2; }
+  #f-logo { position: absolute; left: 50%; top: 218px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; transform-origin: 50% 50%;
+    box-shadow: 0 0 0 5px #c8161f, 0 0 30px rgba(224,38,47,.45); background: #0b0b0b; }
+  #f-logo img { width: 100%; height: 100%; object-fit: cover; }
+  #f-scan { position: absolute; left: 0; right: 0; height: 1px; background: rgba(160,180,210,.35); }
+  .f-l { position: absolute; left: 0; right: 0; text-align: center; font: 300 44px/1 'Fino', sans-serif; letter-spacing: -0.5px; }
+  #f-l1 { top: 530px; color: #eef0f4; }
+  #f-l2 { top: 590px; color: #e0262f; }
+  #f-cr { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font: 500 15px/1.75 'Mono', monospace; color: #8fb8e8; letter-spacing: 1.5px; }
+  #f-cr small { display: block; margin-top: 52px; font-size: 11px; color: rgba(150,165,190,.6); letter-spacing: 1px; padding: 0 60px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.min.js" } }</script>
+</head>
+<body>
+<div id="stage">
+  <div id="fade"></div>
+  <div id="fecho"><div id="f-scan"></div><div id="f-logo"><img src="logo-criminal.png" alt=""></div>
+    <div class="f-l" id="f-l1">Todo crime deixa rastro.</div><div class="f-l" id="f-l2">A gente segue.</div>
+    <div id="f-cr"><span id="f-num"></span><br>@perfilcriminalbr<small id="f-fontes"></small></div></div>
+  <div id="cap"></div>
+  <div id="tag"></div>
+  <div class="hud" id="num" style="right:47px;top:60px"></div>
+  <div class="hud" id="loc" style="left:47px;top:110px;color:rgba(220,225,235,.85);font-size:19px;right:47px"></div>
+  <div id="pbarw"><div id="pbar"></div></div>
+  <div class="hud" style="left:47px;top:1222px;font-size:13px">RECONSTITUIÇÃO ILUSTRATIVA</div>
+  <div class="hud" id="tc" style="right:47px;top:1222px;font-size:13px"></div>
+</div>
+<script>/*DADOS*/
+  const SERIE = String(window.DADOS.serie || 'Como pegaram').toUpperCase();
+  document.getElementById('num').textContent = SERIE + ' · Nº ' + window.DADOS.numero;
+  document.getElementById('f-num').textContent = 'PERFIL CRIMINAL · ' + SERIE + ' · Nº ' + window.DADOS.numero;
+  document.getElementById('f-fontes').textContent = window.DADOS.fontes ? 'FONTES: ' + window.DADOS.fontes.toUpperCase() : '';
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
