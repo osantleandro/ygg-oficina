@@ -15,14 +15,15 @@ web_img = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[st
 MODELO = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
 
 
-@app.cls(image=gpu_img, gpu="L40S", volumes={"/cache": cache}, timeout=1800, scaledown_window=120)
+@app.cls(image=gpu_img, gpu="L4", volumes={"/cache": cache}, timeout=1800, scaledown_window=120)
 class Animador:
     @modal.enter()
     def carregar(self):
         import torch
         from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
         vae = AutoencoderKLWan.from_pretrained(MODELO, subfolder="vae", torch_dtype=torch.float32)
-        self.pipe = WanImageToVideoPipeline.from_pretrained(MODELO, vae=vae, torch_dtype=torch.bfloat16).to("cuda")
+        self.pipe = WanImageToVideoPipeline.from_pretrained(MODELO, vae=vae, torch_dtype=torch.bfloat16)
+        self.pipe.enable_model_cpu_offload()
         cache.commit()
 
     @modal.method()
