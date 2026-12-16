@@ -23,6 +23,7 @@ class Animador:
         from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
         vae = AutoencoderKLWan.from_pretrained(MODELO, subfolder="vae", torch_dtype=torch.float32)
         self.pipe = WanImageToVideoPipeline.from_pretrained(MODELO, vae=vae, torch_dtype=torch.bfloat16)
+        self.pipe.to("cuda")
         self.pipe.vae.disable_tiling()
         cache.commit()
 
