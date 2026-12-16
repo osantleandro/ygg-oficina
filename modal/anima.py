@@ -24,6 +24,7 @@ class Animador:
         vae = AutoencoderKLWan.from_pretrained(MODELO, subfolder="vae", torch_dtype=torch.float32)
         self.pipe = WanImageToVideoPipeline.from_pretrained(MODELO, vae=vae, torch_dtype=torch.bfloat16)
         self.pipe.enable_model_cpu_offload()
+        self.pipe.vae.enable_tiling()
         cache.commit()
 
     @modal.method()
@@ -76,7 +77,7 @@ def api():
         except TimeoutError:
             return JSONResponse({"estado": "rodando"}, status_code=202)
         except Exception as e:
-            return JSONResponse({"estado": "erro", "erro": repr(e)[:1500]}, status_code=500)
+            return JSONResponse({"estado": "erro", "erro": repr(e)[-1500:]}, status_code=500)
         return Response(data, media_type="video/mp4")
 
     return web
