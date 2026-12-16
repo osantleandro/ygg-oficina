@@ -10,7 +10,7 @@ gpu_img = (modal.Image.debian_slim(python_version="3.11")
            .apt_install("ffmpeg")
            .pip_install("torch==2.5.1", "diffusers==0.35.1", "transformers==4.51.3", "accelerate", "ftfy",
                         "imageio[ffmpeg]", "sentencepiece", "pillow", "huggingface_hub[hf_transfer]")
-           .env({"HF_HOME": "/cache", "HF_HUB_ENABLE_HF_TRANSFER": "1"}))
+           .env({"HF_HOME": "/cache", "HF_HUB_ENABLE_HF_TRANSFER": "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"}))
 web_img = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")
 MODELO = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"
 
@@ -23,7 +23,7 @@ class Animador:
         from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
         vae = AutoencoderKLWan.from_pretrained(MODELO, subfolder="vae", torch_dtype=torch.float32)
         self.pipe = WanImageToVideoPipeline.from_pretrained(MODELO, vae=vae, torch_dtype=torch.bfloat16)
-        self.pipe.to("cuda")
+        self.pipe.enable_model_cpu_offload()  # libera o transformer antes do VAE (decode em fp32 estoura 44 GB)
         self.pipe.vae.disable_tiling()
         cache.commit()
 
