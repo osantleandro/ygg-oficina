@@ -39,8 +39,11 @@ class Animador:
         l, t = (im.width - W) // 2, (im.height - H) // 2
         im = im.crop((l, t, l + W, t + H))
         neg = "text, watermark, distorted face, extra limbs, deformed hands, blurry, low quality, cartoonish, bright colors"
-        out = self.pipe(image=im, prompt=prompt, negative_prompt=neg, height=H, width=W, num_frames=frames,
-                        num_inference_steps=passos, guidance_scale=5.0).frames[0]
+        try:
+            out = self.pipe(image=im, prompt=prompt, negative_prompt=neg, height=H, width=W, num_frames=frames,
+                            num_inference_steps=passos, guidance_scale=5.0).frames[0]
+        except Exception as e:  # torch não existe no lado web: devolve só o texto
+            raise RuntimeError(f"{type(e).__name__}: {str(e)[:800]}") from None
         f = tempfile.mktemp(suffix=".mp4")
         export_to_video(out, f, fps=24)
         return open(f, "rb").read()
