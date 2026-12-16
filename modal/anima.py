@@ -75,6 +75,8 @@ def api():
             data = call.get(timeout=0)
         except TimeoutError:
             return JSONResponse({"estado": "rodando"}, status_code=202)
+        except Exception as e:
+            return JSONResponse({"estado": "erro", "erro": repr(e)[:1500]}, status_code=500)
         return Response(data, media_type="video/mp4")
 
     return web
